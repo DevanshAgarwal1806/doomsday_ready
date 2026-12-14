@@ -64,7 +64,11 @@ export const lists: WatchList[] = [
     tagline: "Marvel's own list",
     blurb: "The fifteen titles Disney+ lists to get ready for Avengers: Doomsday.",
     slugs: official15,
-    source: { kind: "official", ref: "Disney+ — Avengers: Doomsday watch list" },
+    source: {
+      kind: "official",
+      ref: "Disney+ collection “Countdown to Avengers: Doomsday” (Aug 2026), as listed by Kotaku",
+      url: "https://kotaku.com/avengers-doomsday-disney-plus-marvel-what-to-watch-homework-2000725003",
+    },
   },
   {
     key: "recommended",

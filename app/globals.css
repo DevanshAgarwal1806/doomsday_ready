@@ -212,3 +212,27 @@ html.lenis, html.lenis body { height: auto; }
 /* Tilted glass card (hover straightens) */
 .tilt-card { transform: perspective(900px) rotateX(6deg) rotateY(var(--ry, -8deg)); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), box-shadow 0.6s; }
 .tilt-card:hover { transform: perspective(900px) rotateX(0) rotateY(0) translateY(-6px); }
+/* Checklist: ink strike-through, stamp slam, completion pop */
+.strike { transition: width 0.55s cubic-bezier(.7,0,.2,1); box-shadow: 0 0 10px rgb(240 106 79 / .6); }
+.stamp-in { animation: stamp-in 0.45s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stamp-in { from { transform: scale(2.2) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(-8deg); opacity: 1; } }
+.celebrate { animation: celebrate 3.8s ease both; }
+@keyframes celebrate { 0% { transform: scale(.6); opacity: 0; } 12% { transform: scale(1.05); opacity: 1; } 20% { transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
+
+/* Multiverse map */
+.planet { animation: planet-spin 50s linear infinite; }
+@keyframes planet-spin { from { background-position: 0 0, 0 0, 0% 0; } to { background-position: 0 0, 0 0, -200% 0; } }
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff9, transparent), radial-gradient(1px 1px at 72% 34%, #fff8, transparent),
+    radial-gradient(1.5px 1.5px at 38% 72%, #fffa, transparent), radial-gradient(1px 1px at 86% 82%, #fff7, transparent),
+    radial-gradient(1px 1px at 58% 12%, #fff8, transparent), radial-gradient(1.5px 1.5px at 22% 48%, #fff6, transparent),
+    radial-gradient(1px 1px at 92% 58%, #fff8, transparent), radial-gradient(1px 1px at 6% 88%, #fff6, transparent);
+  background-size: 340px 340px;
+  opacity: .8;
+}
+.flow { animation: flow 3s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -22; } }
+
+/* Trailer thumbnails: CRT scanlines */
+.scanlines { background: repeating-linear-gradient(0deg, rgb(0 0 0 / .18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; pointer-events: none; }
