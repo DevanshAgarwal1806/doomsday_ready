@@ -30,16 +30,16 @@ const links: { a: EarthKey; b: EarthKey; label: string }[] = [
 
 function Planet({ k, size, active }: { k: EarthKey; size: string; active: boolean }) {
   const e = earths.find((x) => x.key === k)!;
-  const tint = k === "616" ? "transparent" : e.color.light;
+  const tint = k === "616" ? "#ffffff00" : e.color.light + "55";
   return (
     <span
       className="planet relative block rounded-full"
       style={{
         width: size,
         aspectRatio: "1",
-        backgroundImage: `radial-gradient(circle at 30% 30%, transparent 30%, rgb(0 0 0 / .85) 75%), linear-gradient(${tint}66, ${tint}66), url(/textures/earth_day_1k.jpg)`,
+        backgroundImage: `radial-gradient(circle at 32% 30%, rgb(255 255 255 / .12), transparent 38%, rgb(0 0 0 / .7) 78%), linear-gradient(${tint}, ${tint}), url(/textures/earth_day_1k.jpg)`,
         backgroundSize: "100% 100%, 100% 100%, 200% 100%",
-        backgroundBlendMode: "normal, color, normal",
+        backgroundBlendMode: "normal, overlay, normal",
         boxShadow: `0 0 ${active ? 70 : 40}px ${active ? 10 : 2}px ${e.color.atmosphere}${active ? "aa" : "55"}, inset 0 0 20px ${e.color.atmosphere}88`,
         animationDuration: `${40 + size.length * 3}s`,
       }}

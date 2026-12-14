@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "tsx scripts/check-sources.ts",
+    "check:sources": "tsx scripts/check-sources.ts",
+    "fetch:tmdb": "tsx scripts/fetch-tmdb.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

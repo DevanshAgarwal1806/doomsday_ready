@@ -16,7 +16,12 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const { mode, setMode } = useSpoiler();
 
-  useEffect(() => setOpen(false), [path]);
+  // Close the mobile menu when the route changes.
+  const [lastPath, setLastPath] = useState(path);
+  if (path !== lastPath) {
+    setLastPath(path);
+    setOpen(false);
+  }
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -102,7 +107,7 @@ export function Nav() {
           </div>
         )}
       </header>
-      <Search open={search} onClose={() => setSearch(false)} />
+      {search && <Search open onClose={() => setSearch(false)} />}
     </>
   );
 }

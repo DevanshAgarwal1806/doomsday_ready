@@ -23,14 +23,14 @@ const sources = [
 export default function AboutPage() {
   return (
     <>
-      <PageHead kicker="HOW THIS GUIDE WORKS" title="Sources" lead="This is an unofficial fan guide. It's built on one rule: if Marvel hasn't shown it or said it, it isn't here." />
+      <PageHead kicker="HOW THIS GUIDE WORKS" title="Sources" lead="This is an unofficial fan guide. It&apos;s built on one rule: if Marvel hasn&apos;t shown it or said it, it isn&apos;t here." />
       <div className="mx-auto flex max-w-[1100px] flex-col gap-12 px-6">
         <section className="glass-strong rounded-3xl p-8 md:p-10" aria-labelledby="rules-h">
           <h2 id="rules-h" className="display text-4xl">Every fact carries a stamp</h2>
           <ul className="mt-6 flex flex-col gap-5">
             <li className="flex gap-4"><Stamp kind="onscreen" /><p className="text-ink/85">Shown or said in a released film, series, official trailer or clip. Plots are written in our own words and describe only what happens, not what it means.</p></li>
             <li className="flex gap-4"><Stamp kind="official" /><p className="text-ink/85">Published by Marvel Studios or Disney: the official movie page, Disney+, press releases, official videos.</p></li>
-            <li className="flex gap-4"><Stamp kind="quote" /><p className="text-ink/85">On-record words from named cast or crew, linked to the original. We only add one once we've found the original source.</p></li>
+            <li className="flex gap-4"><Stamp kind="quote" /><p className="text-ink/85">On-record words from named cast or crew, linked to the original. We only add one once we&apos;ve found the original source.</p></li>
           </ul>
           <h3 className="display mt-10 text-3xl">What you won&apos;t find here</h3>
           <ul className="mt-3 list-disc pl-5 text-ink/80">

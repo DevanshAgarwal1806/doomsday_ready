@@ -36,7 +36,7 @@ export const characters: Char[] = [
     slug: "doctor-doom", name: "Victor von Doom", alias: "Doctor Doom", actor: "Robert Downey Jr.", roleNamedByDisney: true, inDoomsdayCast: true, earth: "828", group: "doom",
     appearances: ["the-fantastic-four-first-steps", "avengers-endgame-encore", "visionquest", "spider-man-brand-new-day"],
     backstory: [
-      "Doom's face has not been shown on screen. He first appears in First Steps' mid-credits scene on Earth-828, sitting beside baby Franklin Richards with his mask in his hand.",
+      "In every scene so far, Doom's face stays hidden. He first appears in First Steps' mid-credits scene on Earth-828, sitting beside baby Franklin Richards with his mask in his hand.",
       "In Avengers: Endgame Encore, he tells Bruce Banner he has come to collect him, and a final tag shows him forging his mask. In VisionQuest's post-credits scene, he lifts the rubble off Wanda Maximoff: “Scarlet Witch, awaken. Your power will be mine.”",
       "In the Brand New Day re-release, Strange warns Wong that whoever is causing the incursions is taking the people who could stop them. See Doom's Trail for every sighting.",
     ],

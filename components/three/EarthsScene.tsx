@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/immutability -- Three.js objects and uniforms are mutated every frame by design (R3F useFrame). */
 
 import { Suspense, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";

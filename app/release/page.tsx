@@ -52,7 +52,7 @@ export default function ReleasePage() {
             <h2 id="cast-h" className="display text-5xl">Official cast</h2>
             <SourceLine kind="official" refText={DISNEY_PAGE.ref} url={DISNEY_PAGE.url} />
           </div>
-          <p className="mt-2 max-w-[70ch] text-muted">In the order Disney lists them. Roles appear only where Disney's page names them.</p>
+          <p className="mt-2 max-w-[70ch] text-muted">In the order Disney lists them. Roles appear only where Disney&apos;s page names them.</p>
           <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {cast.map((c) => {
               const p = img(profileFor(c.actor), "w185");

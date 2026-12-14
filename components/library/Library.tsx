@@ -56,7 +56,6 @@ export function Library() {
 
   useEffect(() => {
     if (!open) return;
-    setFull(false);
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
     window.addEventListener("keydown", k);
     document.documentElement.style.overflow = "hidden";
@@ -100,7 +99,7 @@ export function Library() {
           const on = watched.has(t.slug);
           return (
             <li key={t.slug}>
-              <button onClick={() => setOpen(t)} className="group block w-full text-left [perspective:900px]">
+              <button onClick={() => { setFull(false); setOpen(t); }} className="group block w-full text-left [perspective:900px]">
                 <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-panel shadow-[0_20px_40px_-20px_rgba(0,0,0,.8)] transition duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateX(4deg)_rotateY(-6deg)_translateY(-6px)]">
                   {d?.poster && (
                     // eslint-disable-next-line @next/next/no-img-element

@@ -69,6 +69,8 @@ export function Checklist() {
 
   useEffect(() => {
     if (ready && items.length && done.length === items.length) {
+      // Celebration is a one-shot reaction to the list becoming complete.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCelebrate(true);
       const id = setTimeout(() => setCelebrate(false), 3800);
       return () => clearTimeout(id);
@@ -162,7 +164,7 @@ export function Checklist() {
 
         {/* Rows */}
         <ol className="flex flex-col gap-3">
-          {shown.map((t, i) => {
+          {shown.map((t) => {
             const on = watched.has(t.slug);
             const d = tmdb(t.slug);
             const e = earthBy[t.earth];
@@ -190,7 +192,7 @@ export function Checklist() {
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="relative inline-block max-w-full">
-                      <Link href={`/library/${t.slug}`} className={`display block truncate text-2xl md:text-3xl transition-colors ${on ? "text-muted" : "hover:text-doom-bright"}`}>
+                      <Link href={`/library/${t.slug}`} className={`display block line-clamp-2 text-2xl leading-[0.95] md:truncate md:text-3xl transition-colors ${on ? "text-muted" : "hover:text-doom-bright"}`}>
                         {t.title}
                       </Link>
                       <span className="strike pointer-events-none absolute left-0 top-1/2 h-[3px] rounded-full bg-alarm" style={{ width: on ? "100%" : "0%" }} aria-hidden="true" />

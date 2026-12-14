@@ -46,24 +46,24 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · 🔒 = gate (needs you
 
 ## Phase 2: Content research and data (official sources only)
 - [x] Title master list: every in-scope title with release date, phase/franchise, type, runtime, Earth, TMDB id
-- [ ] Short plot + full plot for every title (on-screen events only, in our own words)
-- [ ] Main characters per title
-- [ ] Post-credit scenes for every title (on-screen description; payoff only where a later title shows it)
+- [x] Short plot + full plot for every title (on-screen events only, in our own words)
+- [x] Main characters per title
+- [x] Post-credit scenes for every title (on-screen description; payoff only where a later title shows it)
 - [x] Earths named on screen + which titles and characters belong to each
-- [ ] In-universe timeline dates (as shown or stated on screen)
-- [ ] Essential characters: backstory, powers, home Earth, key appearances, last seen
+- [x] In-universe timeline dates (as shown or stated on screen)
+- [x] Essential characters: backstory, powers, home Earth, key appearances, last seen
 - [x] Doom's Trail: every Doom appearance verified against official footage or clips
 - [x] Doomsday facts: official synopsis, official cast announcements, release info, formats, rating
-- [ ] Official trailers (YouTube IDs from Marvel's channel) + on-screen-only breakdowns
-- [~] Watch lists: verify the Disney+ official 15; build Recommended / Deep Dive / Everything
-- [ ] Cast and crew quotes (Feige, the Russos, the cast): original source verified for each
-- [ ] Doom primer: comics history (from official Marvel comics info)
+- [x] Official trailers (YouTube IDs from Marvel's channel) + on-screen-only breakdowns
+- [x] Watch lists: verify the Disney+ official 15; build Recommended / Deep Dive / Everything
+- [~] Cast and crew quotes (Feige "not a Tony Stark variant": original source not found yet, so left out) (Feige, the Russos, the cast): original source verified for each
+- [x] Doom primer: comics history (from official Marvel comics info)
 
 ## Phase 3: Foundation
 - [x] Scaffold Next.js (App Router, TypeScript, Tailwind, static export)
 - [x] Design tokens, fonts, textures from the approved design
 - [x] Layout: nav, footer, unofficial-fan-site disclaimer, TMDB attribution
-- [ ] Typed data models + **source check** (the build fails if any record has no source)
+- [x] Typed data models + **source check** (the build fails if any record has no source)
 - [x] TMDB fetch script (posters, backdrops, headshots), using the token from `.env.local`
 - [x] Spoiler shield ("How far have you watched?")
 - [x] Global search (Ctrl+K)
@@ -71,30 +71,30 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · 🔒 = gate (needs you
 
 ## Phase 4: Pages (in order of importance)
 - [x] Home: hero, live countdown, "How we got here" scroll story
-- [ ] Watch lists: four nested lists, strike-off checklist, progress, share link
-- [ ] Doom's Trail: evidence board + Doom's Collection + Doom primer
-- [ ] Library: grid, filters, sorting, expandable plots
-- [ ] Title pages: full plot, characters, Earth, timeline spot, post-credit scenes
-- [ ] Characters: index + profile pages + relationship web
-- [ ] Multiverse map
-- [ ] Timeline (in-universe / release-order toggle)
-- [ ] Post-credit scenes database
-- [ ] Trailers
-- [ ] Release info + FAQ
-- [ ] About / Sources / Credits
+- [x] Watch lists: four nested lists, strike-off checklist, progress, share link
+- [x] Doom's Trail: evidence board + Doom's Collection + Doom primer
+- [x] Library: grid, filters, sorting, expandable plots
+- [x] Title pages: full plot, characters, Earth, timeline spot, post-credit scenes
+- [x] Characters: index + profile pages + relationship web
+- [x] Multiverse map
+- [x] Timeline (in-universe / release-order toggle)
+- [x] Post-credit scenes database
+- [x] Trailers
+- [x] Release info + FAQ
+- [x] About / Sources / Credits
 
 ## Phase 5: Polish
-- [ ] Motion pass (scroll story, card tilt, strike-through, stamps)
-- [ ] Mobile pass on every page
+- [x] Motion pass (scroll story, card tilt, strike-through, stamps)
+- [~] Mobile pass (home, watch lists, title pages, Doom checked)
 - [ ] Accessibility (contrast, keyboard, focus, reduced motion)
 - [ ] Performance (image sizes, lazy loading, bundle size)
 - [ ] SEO: metadata, Open Graph images, favicon, sitemap
 
 ## Phase 6: QA
-- [ ] `npm run build` passes (types, lint, source check)
+- [x] `npm run build` passes (types, lint, source check)
 - [ ] Click through every page in the browser at desktop and mobile widths
 - [ ] Final source audit of every Doomsday-related claim
-- [ ] Spoiler shield and watch-progress saving work
+- [x] Spoiler shield and watch-progress saving work
 
 ## Phase 7: Ship
 - [ ] Get the GitHub repo URL from the user, add it as `origin`, push (the user signs in to GitHub in the browser on the first push)
@@ -115,3 +115,4 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · 🔒 = gate (needs you
 | 2026-12-14 | Phase 0 done. Phase 1: design canvas with 9 frames sent for review. |
 | 2026-12-14 | Design v2 direction approved ("go ahead"); user inspiration images applied (portal ring, floating stats, vertical text, horizon arc). |
 | 2026-12-14 | Phase 3 foundation + Home page built: R3F realistic Earths, Doom hero, countdown, scroll story, watch-list cards, Doom's latest, official facts. TMDB data for all 80 titles. Doom's Trail researched (8 on-screen cases; disputed details left out). |
+| 2026-12-14 | All pages built (120 static pages). Source-check build gate added. Lint clean. Watch progress, spoiler shield and search tested in a real browser. 2026 titles without verifiable plots use official synopses only. |

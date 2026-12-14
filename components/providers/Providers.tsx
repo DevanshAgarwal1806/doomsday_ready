@@ -39,6 +39,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
       const saved = JSON.parse(localStorage.getItem(KEY) || "[]") as string[];
       const shared = new URLSearchParams(location.search).get("w");
       const merged = new Set([...saved, ...(shared ? shared.split(",").filter(Boolean) : [])]);
+      // Reading saved progress from localStorage has to happen after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setWatched(merged);
       const m = localStorage.getItem(SKEY);
       if (m === "off" || m === "smart") setModeState(m);
@@ -60,7 +62,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const setMany = useCallback((slugs: string[], on: boolean) => {
     setWatched((w) => {
       const n = new Set(w);
-      for (const s of slugs) on ? n.add(s) : n.delete(s);
+      for (const s of slugs) {
+        if (on) n.add(s);
+        else n.delete(s);
+      }
       return n;
     });
   }, []);

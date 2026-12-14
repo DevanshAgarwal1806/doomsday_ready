@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
 import { lists } from "@/data/watchlists";
 import { doomCases } from "@/data/doom";
 import { facts, synopsis, ticketsUrl } from "@/data/facts";

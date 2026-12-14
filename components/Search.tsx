@@ -43,9 +43,9 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
   const results = q.trim() ? fuse.search(q).slice(0, 8).map((r) => r.item) : pages.slice(0, 6);
 
   useEffect(() => {
-    if (open) { setQ(""); setSel(0); setTimeout(() => input.current?.focus(), 30); }
-  }, [open]);
-  useEffect(() => setSel(0), [q]);
+    const id = setTimeout(() => input.current?.focus(), 30);
+    return () => clearTimeout(id);
+  }, []);
 
   if (!open) return null;
   const go = (it?: Item) => { if (!it) return; onClose(); router.push(it.href); };
@@ -55,8 +55,9 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
       <div className="glass-strong w-full max-w-[640px] overflow-hidden rounded-2xl" onClick={(e) => e.stopPropagation()}>
         <input
           ref={input}
+          autoFocus
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => { setQ(e.target.value); setSel(0); }}
           onKeyDown={(e) => {
             if (e.key === "Escape") onClose();
             if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => Math.min(s + 1, results.length - 1)); }
