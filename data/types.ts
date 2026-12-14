@@ -23,7 +23,6 @@ export type EarthKey =
   | "828"
   | "838"
   | "10005"
-  | "fox"
   | "raimi"
   | "webb"
   | "tva";

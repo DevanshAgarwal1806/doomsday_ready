@@ -243,3 +243,26 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes search-fade { from { opacity: 0; } }
 @keyframes search-pop { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .search-overlay, .search-panel { animation: none; } }
+
+/* Scrollbars: thin Doom-green thumb on a near-black track */
+::-webkit-scrollbar { width: 12px; height: 10px; }
+::-webkit-scrollbar-track { background: #060c09; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2f7d4a, #1c4a2d);
+  border: 3px solid #060c09;
+  border-radius: 999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #7ff0aa, #4fbf7e); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Inside panels (search, pop-ups, rows): slimmer, and the track blends into the glass */
+* ::-webkit-scrollbar { width: 8px; height: 8px; }
+* ::-webkit-scrollbar-track { background: transparent; }
+* ::-webkit-scrollbar-thumb { background: rgb(127 240 170 / 0.28); border: 2px solid transparent; background-clip: padding-box; }
+* ::-webkit-scrollbar-thumb:hover { background: rgb(127 240 170 / 0.55); background-clip: padding-box; }
+::selection { background: rgb(127 240 170 / 0.3); color: #fff; }
+/* Firefox has no ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #2f7d4a #060c09; scrollbar-width: thin; }
+  * { scrollbar-color: rgb(127 240 170 / 0.3) transparent; }
+}

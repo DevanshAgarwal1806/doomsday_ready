@@ -9,7 +9,7 @@ import { useWatch } from "@/components/providers/Providers";
 import type { EarthKey } from "@/data/types";
 
 type Mode = "story" | "release";
-const lanes: EarthKey[] = ["tva", "616", "828", "10005", "fox", "raimi", "webb"];
+const lanes: EarthKey[] = ["tva", "616", "828", "10005", "raimi", "webb"];
 
 export function Timeline() {
   const [mode, setMode] = useState<Mode>("story");

@@ -37,7 +37,7 @@ export function Nav() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
         <nav
-          className={`mx-auto flex max-w-[1296px] items-center gap-3 rounded-2xl border px-3 py-2 md:gap-4 transition-all duration-500 ${scrolled || open ? "glass-strong border-white/10 !bg-[#07110c]/85 backdrop-blur-xl" : "border-transparent bg-transparent"}`}
+          className={`mx-auto flex max-w-[1296px] items-center gap-3 rounded-full border py-2 pl-3 pr-2 md:gap-4 transition-all duration-500 ${scrolled || open ? "glass-strong border-white/10 !bg-[#07110c]/85 backdrop-blur-xl" : "border-transparent bg-transparent"}`}
           aria-label="Main"
         >
           <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Doomsday Dossier home">

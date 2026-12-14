@@ -245,28 +245,28 @@ export const characters: Char[] = [
     source: os("Thor films; Loki; Endgame Encore"),
   },
   {
-    slug: "gambit", name: "Gambit", actor: "Channing Tatum", roleNamedByDisney: true, inDoomsdayCast: true, earth: "fox", group: "x-men",
+    slug: "gambit", name: "Gambit", actor: "Channing Tatum", roleNamedByDisney: true, inDoomsdayCast: true, earth: "tva", group: "x-men",
     appearances: ["deadpool-and-wolverine"],
     backstory: ["A mutant who charges objects with kinetic energy. Deadpool and Wolverine meet him among the forgotten heroes of the Void."],
     powers: "Charges playing cards and objects with explosive energy.",
     source: os("Deadpool & Wolverine"),
   },
   {
-    slug: "cyclops", name: "Cyclops", actor: "James Marsden", roleNamedByDisney: true, inDoomsdayCast: true, earth: "fox", group: "x-men",
+    slug: "cyclops", name: "Cyclops", actor: "James Marsden", roleNamedByDisney: true, inDoomsdayCast: true, earth: "10005", group: "x-men",
     appearances: ["x-men", "x2", "x-men-the-last-stand", "x-men-days-of-future-past"],
     backstory: ["Scott Summers, field leader of Xavier's X-Men. In The Last Stand, he is killed by Jean Grey as the Phoenix. After Days of Future Past rewrites history, he is alive again."],
     powers: "Optic blasts, controlled by a ruby visor.",
     source: os("X-Men films"),
   },
   {
-    slug: "mystique", name: "Mystique", actor: "Rebecca Romijn", roleNamedByDisney: true, inDoomsdayCast: true, earth: "fox", group: "x-men",
+    slug: "mystique", name: "Mystique", actor: "Rebecca Romijn", roleNamedByDisney: true, inDoomsdayCast: true, earth: "10005", group: "x-men",
     appearances: ["x-men", "x2", "x-men-the-last-stand"],
     backstory: ["A shapeshifting mutant and Magneto's right hand in the Brotherhood."],
     powers: "Can take any person's form.",
     source: os("X-Men films"),
   },
   {
-    slug: "professor-x", name: "Charles Xavier", alias: "Professor X", actor: "Patrick Stewart", roleNamedByDisney: false, inDoomsdayCast: true, earth: "fox", group: "x-men",
+    slug: "professor-x", name: "Charles Xavier", alias: "Professor X", actor: "Patrick Stewart", roleNamedByDisney: false, inDoomsdayCast: true, earth: "10005", group: "x-men",
     appearances: ["x-men", "x2", "x-men-the-last-stand", "x-men-days-of-future-past", "logan", "doctor-strange-multiverse-of-madness"],
     backstory: [
       "Founder of the X-Men and their school, the world's most powerful telepath.",
@@ -276,7 +276,7 @@ export const characters: Char[] = [
     source: os("X-Men films; Multiverse of Madness"),
   },
   {
-    slug: "magneto", name: "Erik Lehnsherr", alias: "Magneto", actor: "Ian McKellen", roleNamedByDisney: false, inDoomsdayCast: true, earth: "fox", group: "x-men",
+    slug: "magneto", name: "Erik Lehnsherr", alias: "Magneto", actor: "Ian McKellen", roleNamedByDisney: false, inDoomsdayCast: true, earth: "10005", group: "x-men",
     appearances: ["x-men", "x2", "x-men-the-last-stand", "x-men-days-of-future-past"],
     backstory: ["Xavier's oldest friend and enemy, who believes mutants must defend themselves against humanity. He lost his powers to the cure in The Last Stand, and they began to return in its final moments."],
     powers: "Control of magnetism and metal.",
