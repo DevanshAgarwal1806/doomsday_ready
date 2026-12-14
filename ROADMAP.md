@@ -3,13 +3,13 @@
 An unofficial, interactive fan guide to *Avengers: Doomsday* (in theaters **Dec 18, 2026**).
 **Target: live on Vercel by Dec 17, 2026.** Everything ships in one launch.
 
-Legend: `[ ]` to do Â· `[~]` in progress Â· `[x]` done Â· ðŸ”’ = gate (needs your OK before moving on)
+Legend: `[ ]` to do · `[~]` in progress · `[x]` done · 🔒 = gate (needs your OK before moving on)
 
 ---
 
 ## Ground rules (apply to every phase)
 - **Official sources only.** Allowed: on screen (films, series, official trailers and clips), official text (marvel.com, Disney+, press releases, official socials), and on-record quotes from the cast and crew (e.g. Kevin Feige), credited by name and linked. **No fan theories, no press interpretation.**
-- Every fact carries a source. Badges: **ON SCREEN Â· OFFICIAL Â· QUOTED**.
+- Every fact carries a source. Badges: **ON SCREEN · OFFICIAL · QUOTED**.
 - Library scope: MCU films and Disney+ series, the Fox X-Men films, the Raimi and Webb Spider-Man films, and the Netflix Defenders shows. **Excluded:** animated titles, Agents of S.H.I.E.L.D. and the other ABC/Hulu shows, and the Sony Venom-verse.
 - Git commits are authored by **Devansh Agarwal only**, with no Claude attribution lines.
 - The TMDB token stays in `.env.local` and is never committed or printed.
@@ -17,7 +17,7 @@ Legend: `[ ]` to do Â· `[~]` in progress Â· `[x]` done Â· ðŸ”’ = gat
 
 ## Strategy (why this order)
 1. **Setup first**, so nothing sensitive gets committed.
-2. **Design preview next** ðŸ”’. The look is locked before any page code is written, so nothing has to be rebuilt later.
+2. **Design preview next** 🔒. The look is locked before any page code is written, so nothing has to be rebuilt later.
 3. **Content research runs while you review the design.** Research is the largest and riskiest job (100+ titles, all checked against official sources), and it doesn't depend on the design, so no time is lost waiting.
 4. **Foundation before pages.** Design tokens, layout, spoiler shield and data types are built once and reused everywhere.
 5. **Pages in order of importance to Doomsday**, so the most valuable pages are finished first if time gets tight.
@@ -28,10 +28,10 @@ Legend: `[ ]` to do Â· `[~]` in progress Â· `[x]` done Â· ðŸ”’ = gat
 ## Phase 0: Setup
 - [x] Move the TMDB token from `api_key.txt` into `.env.local` (`TMDB_READ_TOKEN=`), then delete `api_key.txt` (token tested against the TMDB API: OK)
 - [x] `git init` (branch `main`), `.gitignore` (covers `.env*`, `api_key.txt`, `node_modules`, `.next`, `out`)
-- [x] Remote `origin` â†’ github.com/DevanshAgarwal1806/doomsday_ready (empty public repo, verified)
+- [x] Remote `origin` → github.com/DevanshAgarwal1806/doomsday_ready (empty public repo, verified)
 - [x] Confirm the commit author is the user's identity only (Devansh Agarwal)
 
-## Phase 1: UI design preview ðŸ”’
+## Phase 1: UI design preview 🔒
 - [x] Style tile: colors, type, stamps, buttons, cards, Earth colors
 - [x] Home (desktop): hero, countdown, first scroll-story scene
 - [x] Library (desktop): poster grid + filters + one expanded card
@@ -41,36 +41,36 @@ Legend: `[ ]` to do Â· `[~]` in progress Â· `[x]` done Â· ðŸ”’ = gat
 - [x] Character page (desktop): Doom profile
 - [x] Mobile: Home + Watch lists
 - [x] Send the claude.ai link to the user
-- [~] Revise based on feedback (waiting on the user). Canvas: https://claude.ai/artifact/QxakGG8in3TMHGZFzF51EH
-- [ ] ðŸ”’ **User approves the design**
+- [x] Revise based on feedback (waiting on the user). Canvas: https://claude.ai/artifact/QxakGG8in3TMHGZFzF51EH
+- [x] 🔒 **User approves the design** (v2: realistic 3D Earths, glass, Doom hero, scroll motion; fan art OK for images)
 
 ## Phase 2: Content research and data (official sources only)
-- [ ] Title master list: every in-scope title with release date, phase/franchise, type, runtime, Earth, TMDB id
+- [x] Title master list: every in-scope title with release date, phase/franchise, type, runtime, Earth, TMDB id
 - [ ] Short plot + full plot for every title (on-screen events only, in our own words)
 - [ ] Main characters per title
 - [ ] Post-credit scenes for every title (on-screen description; payoff only where a later title shows it)
-- [ ] Earths named on screen + which titles and characters belong to each
+- [x] Earths named on screen + which titles and characters belong to each
 - [ ] In-universe timeline dates (as shown or stated on screen)
 - [ ] Essential characters: backstory, powers, home Earth, key appearances, last seen
-- [ ] Doom's Trail: every Doom appearance verified against official footage or clips
-- [ ] Doomsday facts: official synopsis, official cast announcements, release info, formats, rating
+- [x] Doom's Trail: every Doom appearance verified against official footage or clips
+- [x] Doomsday facts: official synopsis, official cast announcements, release info, formats, rating
 - [ ] Official trailers (YouTube IDs from Marvel's channel) + on-screen-only breakdowns
-- [ ] Watch lists: verify the Disney+ official 15; build Recommended / Deep Dive / Everything
+- [~] Watch lists: verify the Disney+ official 15; build Recommended / Deep Dive / Everything
 - [ ] Cast and crew quotes (Feige, the Russos, the cast): original source verified for each
 - [ ] Doom primer: comics history (from official Marvel comics info)
 
 ## Phase 3: Foundation
-- [ ] Scaffold Next.js (App Router, TypeScript, Tailwind, static export)
-- [ ] Design tokens, fonts, textures from the approved design
-- [ ] Layout: nav, footer, unofficial-fan-site disclaimer, TMDB attribution
+- [x] Scaffold Next.js (App Router, TypeScript, Tailwind, static export)
+- [x] Design tokens, fonts, textures from the approved design
+- [x] Layout: nav, footer, unofficial-fan-site disclaimer, TMDB attribution
 - [ ] Typed data models + **source check** (the build fails if any record has no source)
-- [ ] TMDB fetch script (posters, backdrops, headshots), using the token from `.env.local`
-- [ ] Spoiler shield ("How far have you watched?")
-- [ ] Global search (Ctrl+K)
-- [ ] Smooth scroll + motion setup (Lenis, GSAP, Motion), with reduced-motion support
+- [x] TMDB fetch script (posters, backdrops, headshots), using the token from `.env.local`
+- [x] Spoiler shield ("How far have you watched?")
+- [x] Global search (Ctrl+K)
+- [x] Smooth scroll + motion setup (Lenis, GSAP, Motion), with reduced-motion support
 
 ## Phase 4: Pages (in order of importance)
-- [ ] Home: hero, live countdown, "How we got here" scroll story
+- [x] Home: hero, live countdown, "How we got here" scroll story
 - [ ] Watch lists: four nested lists, strike-off checklist, progress, share link
 - [ ] Doom's Trail: evidence board + Doom's Collection + Doom primer
 - [ ] Library: grid, filters, sorting, expandable plots
@@ -100,7 +100,7 @@ Legend: `[ ]` to do Â· `[~]` in progress Â· `[x]` done Â· ðŸ”’ = gat
 - [ ] Get the GitHub repo URL from the user, add it as `origin`, push (the user signs in to GitHub in the browser on the first push)
 - [ ] Import the repo into Vercel and add `TMDB_READ_TOKEN` as an environment variable
 - [ ] Check the live `*.vercel.app` URL end to end
-- [ ] Hand over the link ðŸŽ‰
+- [ ] Hand over the link 🎉
 
 ## Deferred (can only happen after Dec 18)
 - [ ] Doomsday's own post-credit scenes and "what it means" (spoiler-gated)
@@ -113,3 +113,5 @@ Legend: `[ ]` to do Â· `[~]` in progress Â· `[x]` done Â· ðŸ”’ = gat
 | 2026-12-14 | Roadmap created. Plan approved. |
 | 2026-12-14 | Git initialized, remote added, secrets gitignored. Any installs go in a conda env. |
 | 2026-12-14 | Phase 0 done. Phase 1: design canvas with 9 frames sent for review. |
+| 2026-12-14 | Design v2 direction approved ("go ahead"); user inspiration images applied (portal ring, floating stats, vertical text, horizon arc). |
+| 2026-12-14 | Phase 3 foundation + Home page built: R3F realistic Earths, Doom hero, countdown, scroll story, watch-list cards, Doom's latest, official facts. TMDB data for all 80 titles. Doom's Trail researched (8 on-screen cases; disputed details left out). |
