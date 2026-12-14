@@ -24,6 +24,8 @@ const title = (where: string, slug?: string) => { if (slug && !bySlug[slug]) err
 for (const t of titles) {
   const p = plots[t.slug];
   if (!p?.short || !p.full?.length) errors.push(`plot missing: ${t.slug}`);
+  if (p?.recap && (p.recap.sources.length < 2 || p.recap.sources.some((s) => !s.url?.startsWith("http"))))
+    errors.push(`recap needs 2+ linked sources: ${t.slug}`);
 }
 for (const k of Object.keys(plots)) title(`plots`, k);
 doomCases.forEach((c) => { src(`doom case ${c.no}`, c.source); title(`doom case ${c.no}`, c.titleSlug); });

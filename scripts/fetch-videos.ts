@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- offline script reading raw TMDB/YouTube JSON */
 /** Official Doomsday trailers/clips (YouTube keys) via TMDB. Run: npx tsx scripts/fetch-videos.ts */
 import { readFileSync, writeFileSync } from "node:fs";
 const TOKEN = process.env.TMDB_READ_TOKEN ?? readFileSync(".env.local", "utf8").split(/\r?\n/).find((l) => l.startsWith("TMDB_READ_TOKEN="))!.slice(16).trim();

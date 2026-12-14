@@ -3,7 +3,13 @@
  * Titles marked `official` use only the studio's published synopsis, because we
  * have not verified their full on-screen story.
  */
-export type PlotEntry = { short: string; full: string[]; official?: { ref: string; url?: string } };
+/**
+ * `recap`: for 2026 titles only. What happens, built only from plot points that at least
+ * two published recaps describe the same way. Shown under its own "Per recaps" stamp,
+ * never mixed with on-screen or official facts.
+ */
+export type Recap = { text: string[]; sources: { ref: string; url: string }[] };
+export type PlotEntry = { short: string; full: string[]; official?: { ref: string; url?: string }; recap?: Recap };
 
 export const plotsMcu: Record<string, PlotEntry> = {
   "iron-man": {
@@ -306,10 +312,24 @@ export const plotsMcu: Record<string, PlotEntry> = {
     short: "Four years after No Way Home, Peter Parker lives alone in a New York that has forgotten him.",
     full: [
       "From the official synopsis: it's a brand new day for Peter Parker. Four years after he made the world forget him, Peter lives quietly and alone in New York.",
-      "The synopsis teases a threat no one can see, and a change for Peter that he may not have the power to control. (Paraphrased from the official synopsis; we haven't verified more of the plot.)",
+      "The synopsis teases a threat no one can see, and a change for Peter that he may not have the power to control. (Paraphrased from the official synopsis.)",
       "The December 2026 re-release adds new post-credits scenes. See Doom's Trail.",
     ],
     official: { ref: "Sony Pictures / Marvel Studios official synopsis (as published)" },
+    recap: {
+      text: [
+        "Peter is under strain. No one remembers him, MJ and Ned are moving on without him, and his powers start behaving unpredictably. He clashes with Frank Castle, the Punisher.",
+        "A powerful young woman, Jean Grey (Sadie Sink), attacks Damage Control. Damage Control's Bill Metzger (Tramell Tillman) had held her for experiments that killed her sister, Sara. Jean can take control of other people, and at one point she takes over MJ. Bruce Banner is drawn in, and the Hulk is unleashed. MJ finds a note from Peter but still doesn't remember him.",
+        "At a Damage Control facility, Jean's power grows out of control. Instead of fighting her, Peter opens his mind to her, and they share a memory of Aunt May. A bullet from Frank, meant for Jean, hits Peter. Jean keeps him alive, and Frank gets him to a hospital. Jean leaves New York on a bus.",
+        "MJ's memories are not restored. Peter walks up to Ned without his mask, and a handshake turns into their old secret handshake.",
+        "After the credits (original July release): Ned's Spider-Man tracker zooms out into space, glitches, and reads “Location found,” followed by “Spider-Man will return.”",
+      ],
+      sources: [
+        { ref: "Screen Rant", url: "https://screenrant.com/spider-man-brand-new-day-ending-explained/" },
+        { ref: "JustWatch", url: "https://guides.justwatch.com/us/spiderman-brand-new-day-ending-explained" },
+        { ref: "Yahoo Entertainment", url: "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-ending-101851442.html" },
+      ],
+    },
   },
   "avengers-endgame-encore": {
     short: "Avengers: Endgame back in theaters, with new scenes that lead into Avengers: Doomsday.",

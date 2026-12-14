@@ -104,6 +104,16 @@ export const plotsOther: Record<string, PlotEntry> = {
       "Season 2 (official): “In his first act as the newly elected Mayor of New York City, Wilson Fisk/Kingpin has outlawed vigilantism, turning the public against Daredevil.” To expose the Kingpin's corrupt empire, Daredevil must fight back from the shadows.",
     ],
     official: { ref: "The Walt Disney Company — Daredevil: Born Again Season 2", url: "https://thewaltdisneycompany.com/news/daredevil-born-again-season-2/" },
+    recap: {
+      text: [
+        "Season 2 builds to the trial of Karen Page. In court, Matt reveals that he is Daredevil, and the anti-vigilante task force moves on the courthouse.",
+        "The Attorney General offers Fisk a deal to leave New York, and Fisk loses his hold on the city. Matt is arrested and jailed.",
+      ],
+      sources: [
+        { ref: "ComicBookMovie.com", url: "https://comicbookmovie.com/tv/marvel/daredevil/daredevil-born-again-season-2-ending-explained-spoiler-returns-in-a-violent-shocking-finale-a227668" },
+        { ref: "Sportskeeda", url: "https://www.sportskeeda.com/us/shows/daredevil-born-again-season-2-ending-explained" },
+      ],
+    },
   },
   ironheart: {
     short: "Riri Williams returns to Chicago to build her own armor, and falls in with a crew led by a man with a mysterious power.",
@@ -120,6 +130,18 @@ export const plotsOther: Record<string, PlotEntry> = {
       "After a chance meeting with Trevor Slattery, an actor whose biggest roles may be behind him, Simon learns a legendary director is remaking the superhero film Wonder Man.",
     ],
     official: { ref: "Marvel / Disney+ official synopsis" },
+    recap: {
+      text: [
+        "Simon secretly has powers. Department of Damage Control agent P. Cleary suspects him and pressures Trevor Slattery into spying on him. Simon and Trevor audition together for director Von Kovak's Wonder Man remake, and both are cast.",
+        "Once filming starts, Trevor admits he has been spying for Damage Control. Simon's anger releases a blast of energy that destroys the empty Wonder Man soundstage.",
+        "Trevor publicly takes the blame and is locked up in a Damage Control prison. The film is finished with Joe Pantoliano taking over Trevor's role, Barnaby, and it's a hit. Simon gets into the prison and uses his powers to break Trevor out.",
+        "There are no post-credits scenes.",
+      ],
+      sources: [
+        { ref: "Wikipedia — Wonder Man (TV series)", url: "https://en.wikipedia.org/wiki/Wonder_Man_(TV_series)" },
+        { ref: "GamesRadar+", url: "https://www.gamesradar.com/entertainment/marvel-tv-shows/wonder-man-ending-explained/" },
+      ],
+    },
   },
   "the-punisher-one-last-kill": {
     short: "Frank Castle's work is done… or is it? An unexpected force pulls the Punisher back into the fight.",
@@ -127,6 +149,19 @@ export const plotsOther: Record<string, PlotEntry> = {
       "From the official description: having avenged the murders of his wife and children, Frank Castle feels there is nothing left to do. As he searches for meaning beyond revenge, an unexpected force pulls him back into the fight.",
     ],
     official: { ref: "The Walt Disney Company — The Punisher: One Last Kill", url: "https://thewaltdisneycompany.com/news/the-punisher-one-last-kill/" },
+    recap: {
+      text: [
+        "Frank has killed the last of the Gnucci crime family he believed were tied to his family's deaths. He lives in an apartment in Little Sicily, haunted by visions of people from his past. At his family's graves he comes close to ending his own life; a vision of his daughter, Lisa, stops him.",
+        "Ma Gnucci, out for revenge for her husband and sons, puts a bounty on Frank. Criminals flood the neighborhood and attack his building.",
+        "Frank has a chance to go after Ma Gnucci, but chooses to protect a local family, including a young girl, Charli. Ma Gnucci survives.",
+        "In the final scene, Frank is back in full Punisher gear. He stops thugs attacking innocent people and kills their leader. There is no post-credits scene.",
+      ],
+      sources: [
+        { ref: "Wikipedia — The Punisher: One Last Kill", url: "https://en.wikipedia.org/wiki/The_Punisher:_One_Last_Kill" },
+        { ref: "TechRadar", url: "https://www.techradar.com/streaming/disney-plus/the-punisher-one-last-kill-ending-explained" },
+        { ref: "The Review Geek", url: "https://www.thereviewgeek.com/thepunisheronelastkill-endingexplained/" },
+      ],
+    },
   },
   visionquest: {
     short: "A rebooted Vision has been hiding from those who seek to weaponize him.",
@@ -135,6 +170,19 @@ export const plotsOther: Record<string, PlotEntry> = {
       "As he evades capture, he must confront his own nature, resist the influence of Ultron, and unravel the enigma of his young companion. The finale's post-credits scene is on Doom's Trail.",
     ],
     official: { ref: "Disney+ / Marvel Studios official synopsis" },
+    recap: {
+      text: [
+        "Vision is hiding in Edinburgh, working at a pub under the name Sherwood Ellis. Inside his mind live Tony Stark's old AIs, including J.A.R.V.I.S. and F.R.I.D.A.Y., along with Ultron, locked away.",
+        "A bounty from a mysterious client sends the bounty hunter Paladin after him, and Ultron gives away Vision's location. Paladin seizes Tommy Shepherd, a young London pickpocket who may be Tommy, Vision and Wanda's son, reborn, and uses him as bait. Vision rescues Tommy, and Tommy uses his super-speed to restart Vision's failing core.",
+        "A killer known as the Butcherbird is targeting board members of Markridge Biotech. At a gala, the Butcherbird is unmasked as Jocasta, and Katerina Wells is killed. Later, the firewall in Vision's mind comes down and Ultron escapes. In Madripoor, Jocasta infects Tommy's partner Lisa with a nanite and reveals a plan to use nanites on humanity. Paladin is revealed to be Paul Denning.",
+        "In the finale, Ultron builds himself a body from nanobots and kills Virgil Horton, and Jocasta is destroyed. Vision traps Ultron inside a sitcom and talks him down. Vision's power runs out and he collapses; Billy Maximoff helps bring him back.",
+        "The finale has two post-credits scenes: Ultron holding Jocasta's data, and Doom's voice reaching Wanda (see Doom's Trail).",
+      ],
+      sources: [
+        { ref: "9to5Marvel episode guide", url: "https://www.9to5marvel.com/visionquest/" },
+        { ref: "Wikipedia — VisionQuest", url: "https://en.wikipedia.org/wiki/VisionQuest" },
+      ],
+    },
   },
 
   // ── Netflix ──

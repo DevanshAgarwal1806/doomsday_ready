@@ -79,9 +79,23 @@ export default async function TitlePage({ params }: PageProps<"/library/[slug]">
             <p className="serif mt-4 text-2xl leading-snug">{p?.short}</p>
             <SpoilerText slug={slug} className="serif mt-6 flex flex-col gap-4 text-[17px] leading-relaxed text-ink/85">
               {p?.full.map((x, k) => <p key={k}>{x}</p>)}
+              {p?.recap && (
+                <div className="mt-2 border-l-2 border-[#e9b44c]/50 pl-5">
+                  <h3 className="mono text-[11px] tracking-[0.2em] text-[#e9b44c]">WHAT HAPPENS · PER PUBLISHED RECAPS</h3>
+                  <div className="mt-3 flex flex-col gap-4">{p.recap.text.map((x, k) => <p key={k}>{x}</p>)}</div>
+                </div>
+              )}
             </SpoilerText>
             <div className="mt-6">
               {p?.official ? <SourceLine kind="official" refText={p.official.ref} url={p.official.url} /> : <SourceLine kind="onscreen" refText={`${t.title} (${t.year}), summarized in our own words`} />}
+              {p?.recap && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted">
+                  <SourceLine kind="recap" refText="Only points that 2+ recaps agree on:" />
+                  {p.recap.sources.map((s, k) => (
+                    <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="underline decoration-muted/40 underline-offset-2 hover:text-ink">{s.ref}{k < p.recap!.sources.length - 1 ? "," : ""}</a>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
 

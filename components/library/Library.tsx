@@ -144,6 +144,12 @@ export function Library() {
                 {full ? (
                   <SpoilerText slug={open.slug} className="serif mt-4 flex flex-col gap-3 text-[16px] leading-relaxed text-ink/85">
                     {plots[open.slug]?.full.map((p, i) => <p key={i}>{p}</p>)}
+                    {plots[open.slug]?.recap && (
+                      <div className="border-l-2 border-[#e9b44c]/50 pl-4">
+                        <p className="mono text-[11px] tracking-[0.2em] text-[#e9b44c]">PER PUBLISHED RECAPS · sources on the full file</p>
+                        {plots[open.slug]!.recap!.text.map((p, i) => <p key={i} className="mt-3">{p}</p>)}
+                      </div>
+                    )}
                   </SpoilerText>
                 ) : (
                   <button onClick={() => setFull(true)} className="mt-4 text-[14px] text-doom-bright underline underline-offset-4">Read the full plot (spoilers) ↓</button>

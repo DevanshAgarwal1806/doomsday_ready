@@ -31,6 +31,7 @@ export default function AboutPage() {
             <li className="flex gap-4"><Stamp kind="onscreen" /><p className="text-ink/85">Shown or said in a released film, series, official trailer or clip. Plots are written in our own words and describe only what happens, not what it means.</p></li>
             <li className="flex gap-4"><Stamp kind="official" /><p className="text-ink/85">Published by Marvel Studios or Disney: the official movie page, Disney+, press releases, official videos.</p></li>
             <li className="flex gap-4"><Stamp kind="quote" /><p className="text-ink/85">On-record words from named cast or crew, linked to the original. We only add one once we&apos;ve found the original source.</p></li>
+            <li className="flex gap-4"><Stamp kind="recap" /><p className="text-ink/85">Only for five 2026 titles whose full plots Marvel hasn&apos;t published (Brand New Day, VisionQuest, Wonder Man, Daredevil: Born Again S2, The Punisher: One Last Kill). We keep only plot points that at least two published recaps describe the same way, link every recap, and keep it separate from on-screen and official facts.</p></li>
           </ul>
           <h3 className="display mt-10 text-3xl">What you won&apos;t find here</h3>
           <ul className="mt-3 list-disc pl-5 text-ink/80">

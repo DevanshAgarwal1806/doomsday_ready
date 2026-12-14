@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- offline script reading raw TMDB/YouTube JSON */
 /**
  * Pulls posters, backdrops, runtimes and credited cast from TMDB for every title,
  * and writes data/tmdb.json. Run with:  npx tsx scripts/fetch-tmdb.ts
