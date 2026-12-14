@@ -31,7 +31,7 @@ export function Timeline() {
   const drag = useRef<{ x: number; s: number } | null>(null);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 md:px-6">
+    <div className="mx-auto max-w-[1320px] px-6">
       <div className="flex flex-wrap items-center gap-3">
         <div className="glass flex rounded-full p-1 text-[14px]" role="group" aria-label="Order">
           {(["story", "release"] as Mode[]).map((m) => (

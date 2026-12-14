@@ -70,7 +70,7 @@ export function MultiverseMap() {
   }, []);
 
   return (
-    <div className="mx-auto grid max-w-[1320px] gap-8 px-4 md:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-[1320px] gap-8 px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div ref={wrap} className="relative aspect-square overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)] md:aspect-[4/3.4]">
         <div className="starfield absolute inset-0" aria-hidden="true" />
         <div className="absolute inset-0 transition-transform duration-700 ease-out" style={{ transform: "translate(var(--px,0), var(--py,0))" }}>

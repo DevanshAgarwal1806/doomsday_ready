@@ -37,7 +37,7 @@ export function Board() {
   const d = pts.map(([x, y], i) => (i ? `Q ${50} ${y - 50} ${x} ${y}` : `M ${x} ${y}`)).join(" ");
 
   return (
-    <div ref={root} className="relative mx-auto max-w-[1180px] px-4 md:px-6">
+    <div ref={root} className="relative mx-auto max-w-[1320px] px-6">
       <svg className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" viewBox={`0 0 100 ${n * 100}`} preserveAspectRatio="none" aria-hidden="true">
         <path ref={path} d={d} fill="none" stroke="#e0483a" strokeWidth="0.35" vectorEffect="non-scaling-stroke" style={{ filter: "drop-shadow(0 0 4px rgb(240 106 79 / .7))", strokeWidth: 2 }} />
       </svg>

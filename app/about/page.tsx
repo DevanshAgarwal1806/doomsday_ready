@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHead kicker="HOW THIS GUIDE WORKS" title="Sources" lead="This is an unofficial fan guide. It&apos;s built on one rule: if Marvel hasn&apos;t shown it or said it, it isn&apos;t here." />
-      <div className="mx-auto flex max-w-[1100px] flex-col gap-12 px-6">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-6">
         <section className="glass-strong rounded-3xl p-8 md:p-10" aria-labelledby="rules-h">
           <h2 id="rules-h" className="display text-4xl">Every fact carries a stamp</h2>
           <ul className="mt-6 flex flex-col gap-5">

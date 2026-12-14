@@ -90,7 +90,7 @@ export function Checklist() {
   const shown = hideDone ? left : items;
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 md:px-6">
+    <div className="mx-auto max-w-[1320px] px-6">
       {/* List picker */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Watch lists">
         {lists.map((l, i) => {

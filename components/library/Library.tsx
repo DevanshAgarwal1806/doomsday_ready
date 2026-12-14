@@ -8,6 +8,7 @@ import { plots } from "@/data/plots";
 import { tmdb, img, runtimeLabel } from "@/lib/tmdb";
 import { useWatch } from "@/components/providers/Providers";
 import { SpoilerText } from "@/components/SpoilerText";
+import { useScrollLock } from "@/lib/scrollLock";
 import { Stamp } from "@/components/Stamp";
 import type { Title } from "@/data/types";
 
@@ -36,6 +37,7 @@ export function Library() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Title | null>(null);
   const [full, setFull] = useState(false);
+  useScrollLock(!!open);
   const { watched, toggle } = useWatch();
 
   const flip = (set: Set<string>, setter: (s: Set<string>) => void, v: string) => {
@@ -58,30 +60,29 @@ export function Library() {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
     window.addEventListener("keydown", k);
-    document.documentElement.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; };
+    return () => window.removeEventListener("keydown", k);
   }, [open]);
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 md:px-6">
-      <div className="glass-strong sticky top-24 z-30 flex flex-col gap-3 rounded-2xl p-4">
+    <div className="mx-auto max-w-[1320px] px-6">
+      <div className="glass-strong sticky top-[88px] z-30 flex flex-col gap-3 rounded-2xl !bg-[#0a1610]/90 p-3 backdrop-blur-xl md:p-4">
         <div className="flex flex-wrap items-center gap-3">
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter by title, actor or character…"
-            className="glass h-10 min-w-[220px] flex-1 rounded-full px-4 text-[14px] outline-none placeholder:text-muted"
+            className="glass h-10 min-w-0 flex-1 basis-[220px] rounded-full px-4 text-[14px] outline-none focus:border-doom-bright/60 placeholder:text-muted"
             aria-label="Filter titles"
           />
-          <div className="glass flex rounded-full p-1 text-[13px]" role="group" aria-label="Sort">
+          <div className="glass flex shrink-0 rounded-full p-1 text-[13px]" role="group" aria-label="Sort">
             {(["release", "story", "relevance"] as Sort[]).map((s) => (
-              <button key={s} onClick={() => setSort(s)} aria-pressed={sort === s} className={`rounded-full px-3.5 py-1.5 ${sort === s ? "bg-doom font-semibold text-[#04110a]" : "text-ink/75"}`}>
-                {s === "release" ? "Release" : s === "story" ? "Story order" : "Doomsday relevance"}
+              <button key={s} onClick={() => setSort(s)} aria-pressed={sort === s} className={`whitespace-nowrap rounded-full px-3 py-1.5 md:px-3.5 ${sort === s ? "bg-doom font-semibold text-[#04110a]" : "text-ink/75"}`}>
+                {s === "release" ? "Release" : s === "story" ? "Story order" : <>Relevance<span className="hidden md:inline"> to Doomsday</span></>}
               </button>
             ))}
           </div>
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+        <div data-lenis-prevent-vertical className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [mask-image:linear-gradient(to_right,transparent,#000_12px,#000_calc(100%-40px),transparent)] [scrollbar-width:none] md:-mx-4 md:px-4">
           {franchises.map((f) => <Chip key={f} on={fr.has(f)} onClick={() => flip(fr, setFr, f)}>{franchiseLabel[f]}</Chip>)}
           <span className="mx-1 w-px shrink-0 bg-white/10" />
           {kinds.map((k) => <Chip key={k} on={kd.has(k)} onClick={() => flip(kd, setKd, k)}>{kindLabel[k]}</Chip>)}
@@ -120,7 +121,7 @@ export function Library() {
 
       {open && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/65 backdrop-blur-sm md:items-center md:p-6" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label={open.title}>
-          <div className="glass-strong relative max-h-[92svh] w-full max-w-[920px] overflow-y-auto rounded-t-3xl md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+          <div data-lenis-prevent className="glass-strong relative max-h-[92svh] w-full max-w-[920px] overflow-y-auto overscroll-contain rounded-t-3xl md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
             {tmdb(open.slug)?.backdrop && (
               <div className="relative h-56 md:h-72">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

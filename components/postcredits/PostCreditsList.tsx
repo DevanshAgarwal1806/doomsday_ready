@@ -23,7 +23,7 @@ export function PostCreditsList() {
   }, [onlyPayoffs, order]);
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 md:px-6">
+    <div className="mx-auto max-w-[1320px] px-6">
       <div className="glass-strong sticky top-24 z-20 flex flex-wrap items-center gap-3 rounded-2xl p-3">
         <div className="glass flex rounded-full p-1 text-[13px]">
           {(["release", "story"] as const).map((o) => (

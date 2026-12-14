@@ -142,8 +142,8 @@ export function Hero() {
         </p>
 
         {/* Bottom glass bar */}
-        <div ref={bar} className="absolute inset-x-0 bottom-0 z-[4] px-4 pb-5 md:px-8 md:pb-8">
-          <div className="glass mx-auto flex max-w-[1240px] flex-col gap-5 rounded-2xl p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
+        <div ref={bar} className="absolute inset-x-0 bottom-0 z-[4] px-6 pb-5 md:pb-8">
+          <div className="glass mx-auto flex max-w-[1272px] flex-col gap-5 rounded-2xl p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-6">
             <div className="hidden max-w-[520px] flex-col gap-2 md:flex">
               <div className="flex items-center gap-3">
                 <Stamp kind="official" />

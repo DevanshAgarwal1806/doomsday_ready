@@ -46,15 +46,15 @@ export default function DoomPage() {
       <section className="mx-auto max-w-[1320px] px-6" aria-labelledby="collection-h">
         <h2 id="collection-h" className="display text-5xl">Doom&apos;s targets so far</h2>
         <p className="mt-2 max-w-[60ch] text-muted">Only people Doom is shown going after, or who are named on screen as taken.</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {collection.map((c) => (
-            <li key={c.name} className="glass-strong relative overflow-hidden rounded-2xl p-5">
+            <li key={c.name} className="glass-strong relative flex flex-col overflow-hidden rounded-2xl p-5">
               <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0_18px,rgb(127_240_170/.05)_18px_20px)]" aria-hidden="true" />
-              <div className="relative">
+              <div className="relative flex flex-1 flex-col">
                 <div className="mono text-[11px] text-doom-bright">{c.from}</div>
-                <div className="display mt-1 text-2xl">{c.name}</div>
-                <SpoilerText slug={c.slug} as="p" className="mt-2 text-[14px] text-ink/80">{c.what}</SpoilerText>
-                <Link href={`/library/${c.slug}`} className="mt-3 inline-block text-[12px] text-muted hover:text-ink">Seen in →</Link>
+                <div className="display mt-1 text-2xl leading-tight">{c.name}</div>
+                <SpoilerText slug={c.slug} as="p" className="mt-3 text-[14px] text-ink/80">{c.what}</SpoilerText>
+                <Link href={`/library/${c.slug}`} className="mt-auto inline-block pt-4 text-[12px] text-muted hover:text-ink">Seen in →</Link>
               </div>
             </li>
           ))}

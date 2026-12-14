@@ -35,9 +35,9 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6">
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
         <nav
-          className={`mx-auto flex max-w-[1320px] items-center gap-4 rounded-2xl px-4 py-2.5 transition-all duration-500 ${scrolled || open ? "glass-strong" : "bg-transparent"}`}
+          className={`mx-auto flex max-w-[1296px] items-center gap-3 rounded-2xl border px-3 py-2 md:gap-4 transition-all duration-500 ${scrolled || open ? "glass-strong border-white/10 !bg-[#07110c]/85 backdrop-blur-xl" : "border-transparent bg-transparent"}`}
           aria-label="Main"
         >
           <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Doomsday Dossier home">
@@ -45,7 +45,7 @@ export function Nav() {
               <path d="M14 1.5 L25.5 8 V20 L14 26.5 L2.5 20 V8 Z" fill="none" stroke="var(--doom-bright)" strokeWidth="1.8" />
               <path d="M8.5 11.5 H19.5 M8.5 16 H19.5 M14 11.5 V22" stroke="var(--ink)" strokeWidth="2" />
             </svg>
-            <span className="display whitespace-nowrap text-[22px] tracking-wide">Doomsday Dossier</span>
+            <span className="display whitespace-nowrap text-[20px] tracking-wide sm:text-[22px]">Doomsday Dossier</span>
           </Link>
 
           <div className="ml-4 hidden flex-1 items-center gap-0.5 2xl:flex">
@@ -97,13 +97,13 @@ export function Nav() {
         </nav>
 
         {open && (
-          <div className="glass-strong mx-auto mt-2 grid max-w-[1320px] grid-cols-2 gap-1 rounded-2xl p-3 2xl:hidden">
+          <div className="glass-strong mx-auto mt-2 grid max-w-[1296px] grid-cols-2 gap-1 rounded-2xl p-2 sm:grid-cols-3 2xl:hidden">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-xl px-4 py-3 display text-2xl hover:bg-white/5">
+              <Link key={l.href} href={l.href} className={`display rounded-xl px-4 py-3 text-2xl hover:bg-white/5 ${path === l.href || path.startsWith(l.href + "/") ? "text-doom-bright" : ""}`}>
                 {l.label}
               </Link>
             ))}
-            <button onClick={() => setSearch(true)} className="col-span-2 rounded-xl px-4 py-3 text-left text-ink/80 hover:bg-white/5">Search everythingâ€¦</button>
+            <button onClick={() => setSearch(true)} className="col-span-2 rounded-xl px-4 py-3 text-left text-ink/80 hover:bg-white/5 sm:col-span-3">Search everything…</button>
           </div>
         )}
       </header>

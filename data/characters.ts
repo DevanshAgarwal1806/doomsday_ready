@@ -207,6 +207,17 @@ export const characters: Char[] = [
     source: os("The Falcon and the Winter Soldier; Brave New World"),
   },
   {
+    slug: "shuri", name: "Shuri", alias: "Black Panther", actor: "Letitia Wright", roleNamedByDisney: false, inDoomsdayCast: true, earth: "616", group: "wakanda",
+    appearances: ["black-panther", "avengers-infinity-war", "avengers-endgame", "black-panther-wakanda-forever"],
+    backstory: [
+      "T'Challa's younger sister and Wakanda's leading scientist, who designs the Black Panther suits and Wakanda's technology.",
+      "In Infinity War she tries to remove the Mind Stone from Vision without killing him, and is interrupted when Thanos's forces attack. She is lost in the Snap and returns in Endgame.",
+      "After T'Challa dies, she recreates the heart-shaped herb, takes it, and becomes the new Black Panther. She defeats Namor but spares him. In the mid-credits scene she meets Toussaint, the son of T'Challa and Nakia, who tells her his Wakandan name is T'Challa.",
+    ],
+    powers: "Genius inventor. As Black Panther, the heart-shaped herb gives her enhanced strength, speed and senses.",
+    source: os("Black Panther (2018); Avengers: Infinity War; Avengers: Endgame; Black Panther: Wakanda Forever"),
+  },
+  {
     slug: "mbaku", name: "M'Baku", actor: "Winston Duke", roleNamedByDisney: true, inDoomsdayCast: true, earth: "616", group: "wakanda",
     appearances: ["black-panther", "avengers-infinity-war", "avengers-endgame", "black-panther-wakanda-forever"],
     backstory: ["Leader of Wakanda's Jabari tribe. He once challenged T'Challa for the throne, then fought beside him against Thanos and stood with Shuri against Namor."],

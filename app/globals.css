@@ -57,7 +57,7 @@ body {
 }
 ::selection { background: var(--doom); color: #04110a; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--doom-bright); outline-offset: 3px; border-radius: 4px; }
+:focus-visible:not(.no-ring) { outline: 2px solid var(--doom-bright); outline-offset: 3px; border-radius: 4px; }
 
 /* Film grain over the whole site (pure CSS, no image) */
 .grain::after {
@@ -236,3 +236,10 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Trailer thumbnails: CRT scanlines */
 .scanlines { background: repeating-linear-gradient(0deg, rgb(0 0 0 / .18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; pointer-events: none; }
+
+/* Search dialog */
+.search-overlay { animation: search-fade .18s ease-out; }
+.search-panel { animation: search-pop .26s cubic-bezier(.2,.9,.3,1.1); }
+@keyframes search-fade { from { opacity: 0; } }
+@keyframes search-pop { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .search-overlay, .search-panel { animation: none; } }
