@@ -55,7 +55,7 @@ export function Nav() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${active ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:text-ink hover:bg-white/5"}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${active ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:text-ink hover:bg-white/5"}`}
                 >
                   {l.label}
                 </Link>
@@ -66,11 +66,13 @@ export function Nav() {
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={() => setSearch(true)}
-              className="glass hidden h-11 items-center gap-2.5 rounded-full px-4 text-[14px] text-ink/80 hover:text-ink sm:flex"
+              className="glass hidden h-11 items-center gap-2.5 rounded-full px-4 text-[14px] text-ink/80 hover:text-ink sm:flex 2xl:w-11 2xl:justify-center 2xl:px-0"
+              title="Search (Ctrl K)"
+              aria-label="Search"
             >
               <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M11 11 L15 15" stroke="currentColor" strokeWidth="1.7" /></svg>
-              Search
-              <kbd className="mono rounded border border-white/15 px-1.5 text-[11px] text-muted">Ctrl K</kbd>
+              <span className="2xl:hidden">Search</span>
+              <kbd className="mono rounded border border-white/15 px-1.5 text-[11px] text-muted 2xl:hidden">Ctrl K</kbd>
             </button>
             <button
               onClick={() => setMode(mode === "smart" ? "off" : "smart")}
