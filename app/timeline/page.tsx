@@ -13,7 +13,7 @@ export default function TimelinePage() {
       <PageHead
         kicker="WHEN IT ALL HAPPENED"
         title="Timeline"
-        lead="Every title, in the order events happen on screen or the order they came out. Each universe gets its own lane, so you can see when the stories cross."
+        lead="Every title, in the order events happen on screen or the order they came out. Each universe gets its own lane and runs on its own clock."
       />
       <Timeline />
       <p className="mx-auto mt-6 max-w-[1320px] px-6 text-[13px] text-muted">

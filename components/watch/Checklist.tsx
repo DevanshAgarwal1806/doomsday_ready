@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { lists, whyFor, type ListKey } from "@/data/watchlists";
@@ -8,6 +8,15 @@ import { bySlug, franchiseLabel, kindLabel } from "@/data/titles";
 import { earthBy } from "@/data/earths";
 import { useWatch } from "@/components/providers/Providers";
 import { tmdb, img, minutesFor, runtimeLabel, hours } from "@/lib/tmdb";
+
+/** Story-order blocks. Each universe has its own clock, so story order is told one universe at a time. */
+const storyGroups = [
+  { code: "Earth-616", name: "The MCU, with its trips to the TVA and Earth-828" },
+  { code: "Earth-10005", name: "The X-Men films' universe" },
+  { code: "Raimi films", name: "Tobey Maguire's Spider-Man" },
+  { code: "Webb films", name: "Andrew Garfield's Spider-Man" },
+];
+const groupOf = (story: number) => Math.min(Math.floor(story / 1000), storyGroups.length - 1);
 import { Stamp } from "@/components/Stamp";
 
 type Order = "release" | "story";
@@ -158,20 +167,30 @@ export function Checklist() {
                 <button onClick={() => confirm("Clear all watched titles on this device?") && reset()} className="glass rounded-full px-4 py-2.5 text-[14px] text-muted hover:text-alarm">Reset</button>
               </div>
             </div>
-            {order === "story" && <p className="mt-4 text-[12px] leading-relaxed text-muted">Story order follows when events happen on screen. Titles from other universes are grouped by universe.</p>}
+            {order === "story" && <p className="mt-4 text-[12px] leading-relaxed text-muted">Story order follows when events happen on screen. Each universe runs on its own clock, so the list goes one universe at a time.</p>}
           </div>
         </aside>
 
         {/* Rows */}
         <ol className="flex flex-col gap-3">
-          {shown.map((t) => {
+          {shown.map((t, i) => {
             const on = watched.has(t.slug);
+            const g = groupOf(t.story);
+            const newGroup = order === "story" && (i === 0 || groupOf(shown[i - 1].story) !== g);
             const d = tmdb(t.slug);
             const e = earthBy[t.earth];
             const why = whyFor[t.slug];
             const isNext = t.slug === upNext;
             return (
-              <li key={t.slug} className={`group relative overflow-hidden rounded-2xl transition ${on ? "bg-white/[.02]" : "glass"} ${isNext ? "ring-1 ring-doom/70" : ""}`}>
+              <Fragment key={t.slug}>
+              {newGroup && (
+                <li className={`flex items-baseline gap-3 px-1 ${i === 0 ? "" : "mt-6"}`} aria-hidden="true">
+                  <span className="mono text-[12px] tracking-[0.2em] text-doom-bright">{storyGroups[g].code.toUpperCase()}</span>
+                  <span className="text-[13px] text-muted">{storyGroups[g].name}</span>
+                  <span className="h-px flex-1 self-center bg-white/10" />
+                </li>
+              )}
+              <li className={`group relative overflow-hidden rounded-2xl transition ${on ? "bg-white/[.02]" : "glass"} ${isNext ? "ring-1 ring-doom/70" : ""}`}>
                 <div className="flex items-center gap-4 p-3 pr-4 md:gap-5">
                   <button
                     onClick={() => toggle(t.slug)}
@@ -215,6 +234,7 @@ export function Checklist() {
                 </div>
                 {why && open === t.slug && <p className="border-t border-line px-5 py-4 text-[14px] leading-relaxed text-ink/85 sm:pl-[136px]">{why}</p>}
               </li>
+              </Fragment>
             );
           })}
           {shown.length === 0 && <li className="glass rounded-2xl p-10 text-center text-muted">All done. You&apos;re Doomsday-ready.</li>}

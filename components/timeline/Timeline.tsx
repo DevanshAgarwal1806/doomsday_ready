@@ -23,7 +23,18 @@ export function Timeline() {
   );
   const COL = 92;
   const LANE = 132;
-  const width = ordered.length * COL + 200;
+  const X0 = 140;
+  // Story order: every universe runs on its own clock, so each lane starts from its own
+  // beginning. Release order: one shared axis, because release dates are real-world dates.
+  const slot = useMemo(() => {
+    const m = new Map<string, number>();
+    if (mode === "release") ordered.forEach((t, i) => m.set(t.slug, i));
+    else for (const k of lanes) ordered.filter((t) => t.earth === k).forEach((t, i) => m.set(t.slug, i));
+    return m;
+  }, [ordered, mode]);
+  const cols = Math.max(...ordered.map((t) => slot.get(t.slug) ?? 0)) + 1;
+  const width = cols * COL + X0 + 80;
+  const xOf = (slug: string) => X0 + (slot.get(slug) ?? 0) * COL;
 
   // year markers for release mode
   const years = mode === "release" ? ordered.map((t, i) => ({ i, y: t.year })).filter((x, i, a) => i === 0 || a[i - 1].y !== x.y) : [];
@@ -40,7 +51,12 @@ export function Timeline() {
             </button>
           ))}
         </div>
-        <p className="text-[14px] text-muted">Drag or scroll sideways. Each lane is a universe; the line shows the order of events.</p>
+        <p className="max-w-[70ch] text-[14px] text-muted">
+          {mode === "story"
+            ? "Each lane is a universe running on its own clock, so every lane starts from its own beginning. Read each lane left to right."
+            : "All lanes share one axis: the order the titles came out in theaters and on streaming."}{" "}
+          Drag or scroll sideways.
+        </p>
       </div>
 
       <div
@@ -61,18 +77,27 @@ export function Timeline() {
             );
           })}
           {years.map(({ i, y }) => (
-            <span key={y} className="mono absolute top-2 text-[11px] text-muted" style={{ left: 120 + i * COL }}>{y}</span>
+            <span key={y} className="mono absolute top-2 text-[11px] text-muted" style={{ left: X0 + i * COL }}>{y}</span>
           ))}
           <svg className="pointer-events-none absolute inset-0" width={width} height={lanes.length * LANE + 70} aria-hidden="true">
-            <polyline
-              fill="none"
-              stroke="rgb(127 240 170 / .35)"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
-              points={ordered.map((t, i) => `${120 + i * COL + 30},${lanes.indexOf(t.earth) * LANE + 40 + LANE / 2}`).join(" ")}
-            />
+            {lanes.map((k) => {
+              const inLane = ordered.filter((t) => t.earth === k);
+              if (inLane.length < 2) return null;
+              const y = lanes.indexOf(k) * LANE + 40 + LANE / 2;
+              return (
+                <polyline
+                  key={k}
+                  fill="none"
+                  stroke={earthBy[k].color.atmosphere}
+                  strokeOpacity={0.45}
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                  points={inLane.map((t) => `${xOf(t.slug) + 30},${y}`).join(" ")}
+                />
+              );
+            })}
           </svg>
-          {ordered.map((t, i) => {
+          {ordered.map((t) => {
             const d = tmdb(t.slug);
             const top = lanes.indexOf(t.earth) * LANE + 40 + LANE / 2 - 45;
             const on = watched.has(t.slug);
@@ -85,7 +110,7 @@ export function Timeline() {
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(t.slug)}
                 className="group absolute transition-transform duration-300 hover:z-20 hover:scale-[1.6] focus:z-20 focus:scale-[1.6]"
-                style={{ left: 120 + i * COL, top }}
+                style={{ left: xOf(t.slug), top }}
                 aria-label={`${t.title} (${t.year})`}
               >
                 {d?.poster && (
