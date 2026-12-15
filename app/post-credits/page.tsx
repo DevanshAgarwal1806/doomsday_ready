@@ -3,6 +3,7 @@ import { PageHead } from "@/components/PageHead";
 import { PostCreditsList } from "@/components/postcredits/PostCreditsList";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/post-credits" },
   title: "Post-credit scenes",
   description: "Every mid- and post-credits scene across the Marvel films, and where each one is paid off on screen.",
 };

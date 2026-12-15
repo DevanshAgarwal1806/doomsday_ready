@@ -5,6 +5,7 @@ import { DISNEY_PAGE } from "@/data/facts";
 import { lists } from "@/data/watchlists";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "Sources & about",
   description: "How this guide is sourced: on-screen events, official Marvel and Disney text, and named quotes. No fan theories.",
 };

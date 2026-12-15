@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/characters/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = charBy[slug];
-  return c ? { title: c.alias ? `${c.alias} (${c.name})` : c.name, description: c.backstory[0] } : {};
+  return c ? { title: c.alias ? `${c.alias} (${c.name})` : c.name, description: c.backstory[0], alternates: { canonical: `/characters/${slug}` } } : {};
 }
 
 export default async function CharacterPage({ params }: PageProps<"/characters/[slug]">) {

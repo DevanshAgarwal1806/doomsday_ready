@@ -23,7 +23,14 @@ export async function generateMetadata({ params }: PageProps<"/library/[slug]">)
   const { slug } = await params;
   const t = bySlug[slug];
   if (!t) return {};
-  return { title: `${t.title} (${t.year})`, description: plots[slug]?.short };
+  const back = img(tmdb(slug)?.backdrop, "w1280");
+  const title = `${t.title} (${t.year})`;
+  return {
+    title,
+    description: plots[slug]?.short,
+    alternates: { canonical: `/library/${slug}` },
+    openGraph: { type: "website", siteName: "Doomsday Dossier", title: `${title} · Doomsday Dossier`, description: plots[slug]?.short, ...(back ? { images: [{ url: back, width: 1280, height: 720 }] } : {}) },
+  };
 }
 
 export default async function TitlePage({ params }: PageProps<"/library/[slug]">) {

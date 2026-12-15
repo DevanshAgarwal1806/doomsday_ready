@@ -3,6 +3,7 @@ import { PageHead } from "@/components/PageHead";
 import { Timeline } from "@/components/timeline/Timeline";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/timeline" },
   title: "Timeline",
   description: "Every Marvel title in story order and release order, lane by lane across the multiverse.",
 };

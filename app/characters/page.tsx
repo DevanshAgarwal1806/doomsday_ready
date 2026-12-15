@@ -7,6 +7,7 @@ import { img } from "@/lib/tmdb";
 import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/characters" },
   title: "Characters",
   description: "The characters you need to know before Avengers: Doomsday, with on-screen backstories.",
 };

@@ -5,6 +5,7 @@ import { Video } from "@/components/trailers/Video";
 import { SourceLine } from "@/components/Stamp";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/trailers" },
   title: "Trailers",
   description: "Every official Avengers: Doomsday trailer, teaser and clip from Marvel Studios.",
 };

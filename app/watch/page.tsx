@@ -4,6 +4,7 @@ import { Checklist } from "@/components/watch/Checklist";
 import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/watch" },
   title: "Watch lists",
   description: "Four watch lists for Avengers: Doomsday, from Disney+'s official 15 to every title. Tick them off as you go.",
 };

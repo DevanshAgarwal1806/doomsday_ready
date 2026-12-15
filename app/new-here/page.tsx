@@ -3,6 +3,7 @@ import { PageHead } from "@/components/PageHead";
 import { Primer } from "@/components/primer/Primer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/new-here" },
   title: "New to Marvel? The story so far",
   description: "Never seen a Marvel film? The whole story before Avengers: Doomsday in 12 short chapters, from Iron Man to Doctor Doom. On-screen events only.",
 };

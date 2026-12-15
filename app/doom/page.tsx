@@ -7,6 +7,7 @@ import { SourceLine } from "@/components/Stamp";
 import { SpoilerText } from "@/components/SpoilerText";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/doom" },
   title: "Doom's Trail",
   description: "Every Doctor Doom appearance before Avengers: Doomsday: First Steps, Endgame Encore, VisionQuest, the Brand New Day re-release. On-screen only.",
 };

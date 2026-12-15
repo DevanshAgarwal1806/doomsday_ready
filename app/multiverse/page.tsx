@@ -4,6 +4,7 @@ import { PageHead } from "@/components/PageHead";
 import { SourceLine } from "@/components/Stamp";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/multiverse" },
   title: "Multiverse",
   description: "The universes of the Marvel films: Earth-616, 828, 838, 10005, the X-Men and Spider-Man film universes, and the TVA. Only designations named on screen.",
 };

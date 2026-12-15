@@ -7,6 +7,7 @@ import { profileFor } from "@/lib/people";
 import { img } from "@/lib/tmdb";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/release" },
   title: "Release info",
   description: "Avengers: Doomsday release date, rating, directors, writers and the official cast, from Disney's official page.",
 };
