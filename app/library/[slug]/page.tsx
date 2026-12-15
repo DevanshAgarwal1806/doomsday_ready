@@ -11,6 +11,8 @@ import { tmdb, img, runtimeLabel } from "@/lib/tmdb";
 import { SpoilerText } from "@/components/SpoilerText";
 import { SourceLine, Stamp } from "@/components/Stamp";
 import { WatchToggle } from "@/components/library/WatchToggle";
+import { LongRead, EpisodeGuide } from "@/components/LongRead";
+import { wikiPlot } from "@/lib/wiki";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -38,6 +40,7 @@ export default async function TitlePage({ params }: PageProps<"/library/[slug]">
   const prev = story[i - 1], next = story[i + 1];
   const isOfficial = official15.includes(slug);
   const why = whyFor[slug];
+  const wiki = wikiPlot(slug);
 
   return (
     <article>
@@ -98,6 +101,20 @@ export default async function TitlePage({ params }: PageProps<"/library/[slug]">
               )}
             </div>
           </section>
+
+          {wiki && (
+            <section className="glass-strong rounded-3xl p-7 md:p-9" aria-labelledby="full-h">
+              <h2 id="full-h" className="mono text-[12px] tracking-[0.2em] text-doom-bright">{wiki.plot ? "THE FULL PLOT" : "EPISODE BY EPISODE"}</h2>
+              <p className="mt-2 text-[14px] text-muted">{wiki.plot ? "Every beat, start to finish. Major spoilers." : "What happens in each episode. Major spoilers."}</p>
+              <div className="mt-6">
+                {wiki.plot ? (
+                  <LongRead blocks={[{ paragraphs: wiki.plot }]} slug={slug} label="Read the full plot" sources={wiki.sources} what="Plot" />
+                ) : (
+                  <EpisodeGuide episodes={wiki.episodes ?? []} slug={slug} sources={wiki.sources} />
+                )}
+              </div>
+            </section>
+          )}
 
           {why && (
             <section className="glass rounded-3xl p-7" aria-labelledby="why-h">

@@ -16,6 +16,7 @@ const sources = [
   { label: "The Walt Disney Company — Daredevil: Born Again Season 2", url: "https://thewaltdisneycompany.com/news/daredevil-born-again-season-2/", use: "Season 2 synopsis" },
   { label: "The Walt Disney Company — The Punisher: One Last Kill", url: "https://thewaltdisneycompany.com/news/the-punisher-one-last-kill/", use: "Special synopsis" },
   { label: "Marvel Studios official videos (via TMDB)", url: "https://www.themoviedb.org/movie/1003596/videos", use: "Trailers, teasers, clips, announcements" },
+  { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License", use: "Full plots, episode summaries and character biographies (CC BY-SA 4.0, credited per section)" },
   { label: "TMDB", url: "https://www.themoviedb.org", use: "Posters, stills, headshots, runtimes, credited characters" },
   { label: "Solar System Scope (CC BY 4.0)", url: "https://www.solarsystemscope.com/textures/", use: "Earth textures for the 3D planets" },
 ];
@@ -32,6 +33,7 @@ export default function AboutPage() {
             <li className="flex gap-4"><Stamp kind="official" /><p className="text-ink/85">Published by Marvel Studios or Disney: the official movie page, Disney+, press releases, official videos.</p></li>
             <li className="flex gap-4"><Stamp kind="quote" /><p className="text-ink/85">On-record words from named cast or crew, linked to the original. We only add one once we&apos;ve found the original source.</p></li>
             <li className="flex gap-4"><Stamp kind="recap" /><p className="text-ink/85">Only for five 2026 titles whose full plots Marvel hasn&apos;t published (Brand New Day, VisionQuest, Wonder Man, Daredevil: Born Again S2, The Punisher: One Last Kill). We keep only plot points that at least two published recaps describe the same way, link every recap, and keep it separate from on-screen and official facts.</p></li>
+            <li className="flex gap-4"><span className="stamp h-fit shrink-0 text-ink/70">Wikipedia</span><p className="text-ink/85">The long-form extras: the full plot under each film, the episode-by-episode guide under each series, and the full biography on some character pages. These come from Wikipedia, credited on each section with a link to the exact revision used, under CC BY-SA 4.0. They are kept apart from the stamped facts above, and the 2026 titles keep their recap block.</p></li>
           </ul>
           <h3 className="display mt-10 text-3xl">What you won&apos;t find here</h3>
           <ul className="mt-3 list-disc pl-5 text-ink/80">

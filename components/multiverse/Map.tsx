@@ -6,6 +6,7 @@ import { earths } from "@/data/earths";
 import { titles } from "@/data/titles";
 import { tmdb, img } from "@/lib/tmdb";
 import type { EarthKey } from "@/data/types";
+import { SpoilerText } from "@/components/SpoilerText";
 
 const pos: Record<EarthKey, { x: number; y: number; r: number }> = {
   "616": { x: 50, y: 52, r: 15 },
@@ -27,7 +28,7 @@ const links: { a: EarthKey; b: EarthKey; label: string }[] = [
   { a: "tva", b: "616", label: "Loki arrested by the TVA (Loki)" },
 ];
 
-function Planet({ k, size, active }: { k: EarthKey; size: string; active: boolean }) {
+export function Planet({ k, size, active }: { k: EarthKey; size: string; active: boolean }) {
   const e = earths.find((x) => x.key === k)!;
   const tint = k === "616" ? "#ffffff00" : e.color.light + "55";
   return (
@@ -72,6 +73,10 @@ export function MultiverseMap() {
     <div className="mx-auto grid max-w-[1320px] gap-8 px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div ref={wrap} className="relative aspect-square overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)] md:aspect-[4/3.4]">
         <div className="starfield absolute inset-0" aria-hidden="true" />
+        <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full border border-doom/40 bg-black/50 px-3.5 py-1.5 text-[12px] text-ink/90 backdrop-blur md:left-5 md:top-5 md:text-[13px]">
+          <span className="relative flex h-2 w-2" aria-hidden="true"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-doom-bright opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-doom-bright" /></span>
+          Tap any universe to open its file
+        </div>
         <div className="absolute inset-0 transition-transform duration-700 ease-out" style={{ transform: "translate(var(--px,0), var(--py,0))" }}>
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {links.map((l, i) => {
@@ -117,7 +122,7 @@ export function MultiverseMap() {
           })}
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-center text-[13px] text-muted">
-          {hover ?? "Dotted lines: crossings between universes shown on screen. Click a world to open its file."}
+          {hover ?? "Dotted lines are crossings between universes shown on screen. Hover one to see which."}
         </div>
       </div>
 
@@ -126,6 +131,11 @@ export function MultiverseMap() {
         <h2 className="display mt-2 text-6xl" style={{ color: e.color.light }}>{e.code}</h2>
         <p className="mt-1 text-lg">{e.name}</p>
         <p className="mt-4 leading-relaxed text-ink/80">{e.about}</p>
+        {e.story && (
+          <SpoilerText slug={e.storySpoils} className="serif mt-5 flex flex-col gap-3 border-l-2 border-white/15 pl-4 text-[16px] leading-relaxed text-ink/85">
+            {e.story.map((p, i) => <p key={i}>{p}</p>)}
+          </SpoilerText>
+        )}
         <h3 className="mono mt-7 text-[11px] tracking-wider text-muted">TITLES ({its.length})</h3>
         <ul className="mt-3 flex flex-wrap gap-2">
           {its.map((t) => (

@@ -9,6 +9,8 @@ import { img, tmdb } from "@/lib/tmdb";
 import { SourceLine, Stamp } from "@/components/Stamp";
 import { SpoilerText } from "@/components/SpoilerText";
 import { DISNEY_PAGE } from "@/data/facts";
+import { LongRead } from "@/components/LongRead";
+import { wikiCharacter } from "@/lib/wiki";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,6 +30,7 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
   const e = earthBy[c.earth];
   const photo = c.slug === "doctor-doom" ? img("/5lqTP2YmjHA7O7TxDrkxo3eUKxo.jpg", "w780") : img(profileFor(c.actor), "h632");
   const last = c.appearances[c.appearances.length - 1];
+  const wiki = wikiCharacter(c.slug);
   const back = img(tmdb(last)?.backdrop, "w1280");
 
   return (
@@ -70,6 +73,15 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
             <p className="mt-2">{c.powers}</p>
           </div>
           <div className="mt-6"><SourceLine kind={c.source.kind} refText={c.source.ref} /></div>
+          {wiki && (
+            <div className="mt-10 border-t border-line pt-8">
+              <h2 className="mono text-[12px] tracking-[0.2em] text-doom-bright">FULL BIOGRAPHY</h2>
+              <p className="mt-2 text-[14px] text-muted">Everything {c.alias ?? c.name} has done on screen, film by film. Major spoilers.</p>
+              <div className="mt-6">
+                <LongRead blocks={wiki.sections.map((s) => ({ heading: s.heading, paragraphs: s.paragraphs }))} slug={last} label="Read the full biography" sources={[wiki.source]} what="Biography" />
+              </div>
+            </div>
+          )}
         </section>
         <aside className="glass rounded-3xl p-6">
           <h2 className="mono text-[12px] tracking-[0.2em] text-muted">KEY APPEARANCES</h2>

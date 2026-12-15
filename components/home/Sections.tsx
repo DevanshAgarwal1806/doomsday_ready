@@ -9,6 +9,11 @@ import { tmdb, img, doomsday } from "@/lib/tmdb";
 import { SourceLine, Stamp } from "@/components/Stamp";
 import { SpoilerText } from "@/components/SpoilerText";
 import { Countdown } from "@/components/Countdown";
+import { Planet } from "@/components/multiverse/Map";
+import { characters } from "@/data/characters";
+import { earths, earthBy } from "@/data/earths";
+import { profileFor } from "@/lib/people";
+import type { EarthKey } from "@/data/types";
 
 /** Pointer-follow glow for .spotlight cards */
 export function useSpotlight() {
@@ -155,6 +160,85 @@ export function TheFacts() {
             <a href={ticketsUrl} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center rounded-full bg-doom px-6 font-semibold text-[#04110a] hover:bg-doom-bright">Get tickets ↗</a>
             <Link href="/trailers" className="glass inline-flex h-12 items-center rounded-full px-6 hover:text-doom-bright">Watch the trailers</Link>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Signposts to the two deep-dive sections people miss: the multiverse map and the character files. */
+export function Explore() {
+  const glow = useSpotlight();
+  const faces = ["doctor-doom", "steve-rogers", "thor", "shuri", "reed-richards", "yelena-belova", "loki", "professor-x", "magneto", "sam-wilson"]
+    .map((s) => characters.find((c) => c.slug === s))
+    .filter((c): c is (typeof characters)[number] => !!c);
+  const worlds: { k: EarthKey; x: number; y: number; s: number }[] = [
+    { k: "616", x: 50, y: 52, s: 34 },
+    { k: "828", x: 82, y: 26, s: 17 },
+    { k: "838", x: 18, y: 28, s: 15 },
+    { k: "10005", x: 80, y: 80, s: 18 },
+    { k: "raimi", x: 16, y: 78, s: 12 },
+  ];
+  return (
+    <section className="py-24" aria-labelledby="explore-h">
+      <div className="mx-auto max-w-[1320px] px-6">
+        <p className="mono text-[12px] tracking-[0.25em] text-doom-bright">OPEN THE DOSSIER</p>
+        <h2 id="explore-h" className="display mt-3 text-6xl md:text-7xl">Know the worlds. Know the players.</h2>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <Link href="/multiverse" onPointerMove={glow} className="spotlight glass-strong group relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl">
+            <div className="relative h-64 overflow-hidden bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)]">
+              <div className="starfield absolute inset-0" aria-hidden="true" />
+              <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                {worlds.slice(1).map((w) => (
+                  <path key={w.k} d={`M 50 52 Q ${(50 + w.x) / 2 + 6} ${(52 + w.y) / 2 - 6} ${w.x} ${w.y}`} fill="none" stroke="rgb(127 240 170 / .35)" strokeDasharray="1 1.4" className="flow" vectorEffect="non-scaling-stroke" />
+                ))}
+              </svg>
+              {worlds.map((w) => (
+                <span key={w.k} className="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-700 group-hover:scale-110" style={{ left: `${w.x}%`, top: `${w.y}%`, width: `${w.s}%` }}>
+                  <Planet k={w.k} size="100%" active={w.k === "616"} />
+                </span>
+              ))}
+            </div>
+            <div className="flex flex-1 flex-col p-7 md:p-8">
+              <p className="mono text-[11px] tracking-[0.2em] text-muted">THE MULTIVERSE · {earths.length} WORLDS</p>
+              <h3 className="display mt-2 text-5xl">Which Earth is which?</h3>
+              <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-muted">
+                Earth-616, 828, 838, 10005 and the rest: what happened in each one, who lives there, and every time two of them have crossed on screen.
+              </p>
+              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-doom-bright">Explore the map <span className="transition-transform group-hover:translate-x-1">→</span></span>
+            </div>
+          </Link>
+
+          <Link href="/characters" onPointerMove={glow} className="spotlight glass-strong group relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl">
+            <div className="relative flex h-64 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#13261b,#030806_70%)]">
+              <div className="grid grid-cols-5 gap-3 p-6">
+                {faces.map((c, i) => {
+                  const p = img(profileFor(c.actor), "w185");
+                  return (
+                    <span
+                      key={c.slug}
+                      className="relative block h-16 w-16 overflow-hidden rounded-full ring-2 transition-transform duration-500 group-hover:-translate-y-1 md:h-20 md:w-20"
+                      style={{ transitionDelay: `${i * 30}ms`, ["--tw-ring-color" as string]: earthBy[c.earth]?.color.atmosphere + "aa" }}
+                      title={c.alias ?? c.name}
+                    >
+                      {p && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={p} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex flex-1 flex-col p-7 md:p-8">
+              <p className="mono text-[11px] tracking-[0.2em] text-muted">CHARACTER FILES · {characters.length} PEOPLE</p>
+              <h3 className="display mt-2 text-5xl">Who&apos;s who in Doomsday</h3>
+              <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-muted">
+                Everyone in Disney&apos;s official cast with a past on screen: their backstory, powers, home universe and every appearance, from Doom to the X-Men.
+              </p>
+              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-doom-bright">Open the files <span className="transition-transform group-hover:translate-x-1">→</span></span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

@@ -12,6 +12,8 @@ import { earths } from "../data/earths";
 import { lists, recommendedExtras } from "../data/watchlists";
 import { facts, synopsis } from "../data/facts";
 import type { Source } from "../data/types";
+import wikiPlots from "../data/wiki-plots.json";
+import wikiChars from "../data/wiki-characters.json";
 
 const errors: string[] = [];
 const kinds = new Set(["onscreen", "official", "quote"]);
@@ -38,6 +40,17 @@ src("synopsis", synopsis.source);
 lists.forEach((l) => l.slugs.forEach((s) => title(`list ${l.key}`, s)));
 src("official list", lists[0].source);
 recommendedExtras.forEach((r) => title("recommended", r.slug));
+
+// Wikipedia text (CC BY-SA 4.0) must keep its article and exact-revision link for the credit line.
+const wikiOk = (s?: { title?: string; url?: string }) => !!s?.title && /^https:\/\/en\.wikipedia\.org\/.*oldid=\d+/.test(s.url ?? "");
+for (const [slug, w] of Object.entries(wikiPlots as Record<string, { sources: { title: string; url: string }[] }>)) {
+  title("wiki plot", slug);
+  if (!w.sources.length || !w.sources.every(wikiOk)) errors.push(`wiki plot ${slug}: missing Wikipedia credit`);
+}
+for (const [slug, w] of Object.entries(wikiChars as Record<string, { source: { title: string; url: string } }>)) {
+  if (!characters.some((c) => c.slug === slug)) errors.push(`wiki character ${slug}: unknown character`);
+  if (!wikiOk(w.source)) errors.push(`wiki character ${slug}: missing Wikipedia credit`);
+}
 
 if (errors.length) {
   console.error(`\n✗ Source check failed (${errors.length}):\n  ` + errors.join("\n  "));

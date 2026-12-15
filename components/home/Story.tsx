@@ -33,7 +33,7 @@ export function Story() {
   const backdrop = img(tmdb(b.slug)?.backdrop, "w1280");
 
   return (
-    <section ref={root} className="relative" aria-labelledby="story-h">
+    <section ref={root} className="relative [overflow:clip]" aria-labelledby="story-h">
       {/* Backdrop that crossfades with the active beat */}
       <div className="sticky top-0 -mb-[100svh] h-svh overflow-hidden" aria-hidden="true">
         {beats.map((x, i) => {

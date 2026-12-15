@@ -14,7 +14,7 @@ export default function MultiversePage() {
       <PageHead
         kicker="THE KNOWN MULTIVERSE"
         title="Multiverse"
-        lead="Every universe the films have shown us. Numbers appear only where a film or series says them on screen; the rest are labelled by their films."
+        lead="Every universe the films have shown us. Numbers appear only where a film or series says them on screen; the rest are labelled by their films. Tap any universe on the map to read its story."
       />
       <MultiverseMap />
       <section className="mx-auto mt-20 max-w-[1320px] px-6" aria-labelledby="inc-h">

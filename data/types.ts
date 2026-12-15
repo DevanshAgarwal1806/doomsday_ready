@@ -67,6 +67,10 @@ export interface Earth {
   about: string;
   namedIn: string;
   color: { light: string; dark: string; atmosphere: string };
+  /** One or two paragraphs, on-screen events only. */
+  story?: string[];
+  /** The latest title the story paragraphs spoil (for the spoiler shield). */
+  storySpoils?: string;
   source: Source;
 }
 
