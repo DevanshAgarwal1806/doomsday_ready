@@ -72,9 +72,8 @@ export function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${l.accent ? `flex items-center gap-2 border border-[#e9b44c]/40 ${isActive(l.href) ? "bg-[#e9b44c]/20 text-[#f6d68f]" : "bg-[#e9b44c]/10 text-[#f1cf85] hover:bg-[#e9b44c]/20"}` : isActive(l.href) ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:bg-white/5 hover:text-ink"}`}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${l.accent ? `border border-doom/40 text-doom-bright ${isActive(l.href) ? "bg-doom/15" : "hover:border-doom/70 hover:bg-doom/10"}` : isActive(l.href) ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:bg-white/5 hover:text-ink"}`}
               >
-                {l.accent && <span className="block h-2 w-2 rotate-45 rounded-[2px] bg-[#f1cf85] shadow-[0_0_8px_#e9b44c]" aria-hidden="true" />}
                 {l.label}
               </Link>
             ))}
@@ -158,8 +157,8 @@ export function Nav() {
                       <span className={`absolute left-0 top-1/2 h-8 w-[3px] -translate-y-1/2 rounded-full bg-doom-bright transition-opacity ${active ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
                       <span className={`mono w-6 shrink-0 text-[11px] ${active ? "text-doom-bright" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <span className={`display text-[28px] leading-none ${l.accent ? "text-[#f1cf85]" : active ? "text-doom-bright" : "text-ink"}`}>{l.label}</span>
-                        <span className="mt-1 truncate text-[13px] text-muted">{l.sub}</span>
+                        <span className={`display text-[28px] leading-none ${active ? "text-doom-bright" : "text-ink"}`}>{l.label}</span>
+                        <span className="mt-1 flex items-center gap-2 truncate text-[13px] text-muted">{l.accent && <span className="mono shrink-0 rounded border border-doom/40 px-1.5 text-[10px] tracking-widest text-doom-bright">START HERE</span>}{l.sub}</span>
                       </span>
                       <span className={`shrink-0 text-lg transition-transform group-hover:translate-x-1 ${active ? "text-doom-bright" : "text-muted"}`} aria-hidden="true">→</span>
                     </Link>

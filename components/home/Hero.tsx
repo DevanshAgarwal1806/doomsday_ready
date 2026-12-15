@@ -164,17 +164,16 @@ export function Hero() {
                   Doom&apos;s Trail
                 </Link>
               </div>
-              <Link href="/new-here" className="newhere-cta group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-[#e9b44c]/50 bg-[#e9b44c]/[.12] px-4 py-3 transition hover:border-[#e9b44c] hover:bg-[#e9b44c]/20">
-                <span className="grid shrink-0 grid-cols-3 gap-1" aria-hidden="true">
-                  {["#4f8dff", "#ffd23f", "#ff4d4d", "#b067ff", "#3ee07a", "#ff9a3c"].map((c) => (
-                    <span key={c} className="block h-2.5 w-2.5 rotate-45 rounded-[2px]" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />
-                  ))}
+              <Link href="/new-here" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 transition hover:border-doom/50 hover:bg-black/40">
+                <span className="mono flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl border border-doom/35 leading-none text-doom-bright" aria-hidden="true">
+                  <span className="text-[16px]">12</span>
+                  <span className="mt-0.5 text-[8px] tracking-[0.2em]">CH</span>
                 </span>
-                <span className="flex min-w-0 flex-col">
-                  <span className="text-[15px] font-semibold leading-tight text-[#f6d68f]">New to Marvel? Start here</span>
-                  <span className="text-[12.5px] leading-tight text-ink/70">The whole story so far, in 10 minutes</span>
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="mono text-[10.5px] tracking-[0.2em] text-doom-bright">NEW TO MARVEL?</span>
+                  <span className="text-[15px] font-medium text-ink">Read the story so far <span className="font-normal text-muted">· 10 min</span></span>
                 </span>
-                <span className="ml-auto text-lg text-[#f6d68f] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                <span className="ml-auto text-lg text-muted transition group-hover:translate-x-1 group-hover:text-doom-bright" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
