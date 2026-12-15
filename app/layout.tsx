@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "Get ready for Avengers: Doomsday (Dec 18, 2026): every Marvel film and series, watch lists you can tick off, Doom's trail, the multiverse, post-credit scenes. Official facts only.",
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  verification: { google: "JFFvX6ColcDgLfxPXZSwyGV4kyIH-IH4m58vZSDWJLw" },
   keywords: ["Avengers: Doomsday", "Doctor Doom", "MCU watch order", "Marvel multiverse", "post-credit scenes", "Earth-616", "Earth-828"],
 };
 
