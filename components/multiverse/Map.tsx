@@ -81,7 +81,9 @@ export function MultiverseMap() {
 
   return (
     <div className="mx-auto grid max-w-[1320px] gap-8 px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-      <div ref={wrap} className="relative aspect-square overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)] md:aspect-[4/3.4] lg:sticky lg:top-28 lg:self-start">
+      {/* Pinned on desktop; never taller than the screen, so it always keeps a gap below it. */}
+      <div className="@container lg:sticky lg:top-28 lg:self-start">
+      <div ref={wrap} className="relative mx-auto aspect-square max-w-full overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)] md:aspect-[4/3.4] lg:h-[min(85cqw,calc(100svh-10rem))]">
         <div className="starfield absolute inset-0" aria-hidden="true" />
         <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full border border-doom/40 bg-black/50 px-3.5 py-1.5 text-[12px] text-ink/90 backdrop-blur md:left-5 md:top-5 md:text-[13px]">
           <span className="relative flex h-2 w-2" aria-hidden="true"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-doom-bright opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-doom-bright" /></span>
@@ -134,6 +136,7 @@ export function MultiverseMap() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden p-4 text-center text-[13px] text-muted md:block">
           {hover ?? "Dotted lines are crossings between universes shown on screen. Hover one to see which."}
         </div>
+      </div>
       </div>
 
       <aside ref={panel} className="glass-strong scroll-mt-28 rounded-3xl p-7 lg:self-start" aria-live="polite">
