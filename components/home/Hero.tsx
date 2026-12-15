@@ -102,7 +102,7 @@ export function Hero() {
             <div className="display text-4xl">15</div>
             <div className="text-[12px] text-muted">titles on Disney+&apos;s official list</div>
           </div>
-          <div data-float className="glass absolute right-[16%] top-[70%] rounded-2xl px-4 py-3 max-xl:hidden">
+          <div data-float className="glass absolute right-[21%] top-[49%] rounded-2xl px-4 py-3 max-xl:hidden [@media(max-height:760px)]:hidden">
             <div className="display text-4xl">{titles.length}</div>
             <div className="text-[12px] text-muted">films &amp; series in this guide</div>
           </div>
@@ -155,15 +155,26 @@ export function Hero() {
               <span className="text-[13px] text-muted">In theaters December 18, 2026</span>
               <Countdown />
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/watch" className="inline-flex h-12 items-center rounded-full bg-doom px-6 font-semibold text-[#04110a] transition hover:bg-doom-bright">
-                Get Doomsday-ready
-              </Link>
-              <Link href="/doom" className="glass inline-flex h-12 items-center rounded-full px-6 font-medium transition hover:text-doom-bright">
-                Doom&apos;s Trail
-              </Link>
-              <Link href="/new-here" className="inline-flex h-12 items-center px-2 text-[15px] text-ink/80 underline decoration-white/30 underline-offset-4 transition hover:text-doom-bright hover:decoration-doom">
-                New to Marvel? Start here
+            <div className="flex w-full flex-col gap-3 md:w-[360px] md:shrink-0">
+              <div className="flex gap-3">
+                <Link href="/watch" className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-doom px-5 font-semibold text-[#04110a] shadow-[0_0_30px_-6px_rgb(79_191_126/.7)] transition hover:bg-doom-bright">
+                  Get Doomsday-ready
+                </Link>
+                <Link href="/doom" className="glass inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-5 font-medium transition hover:text-doom-bright">
+                  Doom&apos;s Trail
+                </Link>
+              </div>
+              <Link href="/new-here" className="newhere-cta group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-[#e9b44c]/50 bg-[#e9b44c]/[.12] px-4 py-3 transition hover:border-[#e9b44c] hover:bg-[#e9b44c]/20">
+                <span className="grid shrink-0 grid-cols-3 gap-1" aria-hidden="true">
+                  {["#4f8dff", "#ffd23f", "#ff4d4d", "#b067ff", "#3ee07a", "#ff9a3c"].map((c) => (
+                    <span key={c} className="block h-2.5 w-2.5 rotate-45 rounded-[2px]" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />
+                  ))}
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[15px] font-semibold leading-tight text-[#f6d68f]">New to Marvel? Start here</span>
+                  <span className="text-[12.5px] leading-tight text-ink/70">The whole story so far, in 10 minutes</span>
+                </span>
+                <span className="ml-auto text-lg text-[#f6d68f] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

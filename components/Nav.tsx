@@ -72,8 +72,9 @@ export function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${isActive(l.href) ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:bg-white/5 hover:text-ink"}`}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${l.accent ? `flex items-center gap-2 border border-[#e9b44c]/40 ${isActive(l.href) ? "bg-[#e9b44c]/20 text-[#f6d68f]" : "bg-[#e9b44c]/10 text-[#f1cf85] hover:bg-[#e9b44c]/20"}` : isActive(l.href) ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:bg-white/5 hover:text-ink"}`}
               >
+                {l.accent && <span className="block h-2 w-2 rotate-45 rounded-[2px] bg-[#f1cf85] shadow-[0_0_8px_#e9b44c]" aria-hidden="true" />}
                 {l.label}
               </Link>
             ))}
@@ -92,12 +93,13 @@ export function Nav() {
             </button>
             <button
               onClick={() => setMode(mode === "smart" ? "off" : "smart")}
-              className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px]"
+              className="glass flex h-11 items-center gap-2 rounded-full px-4 text-[14px] 2xl:w-11 2xl:justify-center 2xl:px-0"
               aria-pressed={mode === "smart"}
+              aria-label={`Spoilers ${mode === "smart" ? "shielded" : "visible"}`}
               title={mode === "smart" ? "Plots and post-credit scenes stay hidden until you tick a title as watched" : "Everything is visible"}
             >
               <Shield on={mode === "smart"} />
-              <span className="hidden sm:inline">Spoilers {mode === "smart" ? "shielded" : "visible"}</span>
+              <span className="hidden sm:inline 2xl:hidden">Spoilers {mode === "smart" ? "shielded" : "visible"}</span>
             </button>
             <button
               onClick={() => setOpen(true)}
@@ -156,7 +158,7 @@ export function Nav() {
                       <span className={`absolute left-0 top-1/2 h-8 w-[3px] -translate-y-1/2 rounded-full bg-doom-bright transition-opacity ${active ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
                       <span className={`mono w-6 shrink-0 text-[11px] ${active ? "text-doom-bright" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <span className={`display text-[28px] leading-none ${active ? "text-doom-bright" : "text-ink"}`}>{l.label}</span>
+                        <span className={`display text-[28px] leading-none ${l.accent ? "text-[#f1cf85]" : active ? "text-doom-bright" : "text-ink"}`}>{l.label}</span>
                         <span className="mt-1 truncate text-[13px] text-muted">{l.sub}</span>
                       </span>
                       <span className={`shrink-0 text-lg transition-transform group-hover:translate-x-1 ${active ? "text-doom-bright" : "text-muted"}`} aria-hidden="true">→</span>

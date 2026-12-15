@@ -1,4 +1,5 @@
-export const links = [
+export const links: { href: string; label: string; sub: string; accent?: boolean }[] = [
+  { href: "/new-here", label: "New here?", sub: "The whole story so far in 10 minutes", accent: true },
   { href: "/multiverse", label: "Multiverse", sub: "The Earths named on screen" },
   { href: "/characters", label: "Characters", sub: "Who you need to know" },
   { href: "/watch", label: "Watch lists", sub: "Tick off the official 15 and more" },
