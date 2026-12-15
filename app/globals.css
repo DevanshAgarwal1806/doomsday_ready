@@ -286,3 +286,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 @keyframes newhere-sweep { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .newhere-cta::after { animation: none; display: none; } }
+
+/* Footer signature heart */
+.heartbeat { animation: heartbeat 1.6s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .heartbeat { animation: none; } }

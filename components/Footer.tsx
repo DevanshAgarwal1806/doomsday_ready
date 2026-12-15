@@ -30,6 +30,15 @@ export function Footer() {
           </p>
         </div>
       </div>
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-2 px-6 py-6 text-center text-[14px] md:flex-row md:text-left">
+          <p className="text-ink/80">
+            Built with <span className="heartbeat inline-block text-[#ff5a6e]" aria-label="love">♥</span> by{" "}
+            <a href="https://github.com/DevanshAgarwal1806" target="_blank" rel="noreferrer" className="font-semibold text-doom-bright underline decoration-doom/40 underline-offset-4 hover:decoration-doom-bright">Devansh Agarwal</a>
+          </p>
+          <p className="mono text-[11px] tracking-[0.15em] text-muted">4TH-YEAR STUDENT · BITS PILANI, HYDERABAD CAMPUS</p>
+        </div>
+      </div>
     </footer>
   );
 }
