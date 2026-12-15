@@ -162,6 +162,9 @@ export function Hero() {
               <Link href="/doom" className="glass inline-flex h-12 items-center rounded-full px-6 font-medium transition hover:text-doom-bright">
                 Doom&apos;s Trail
               </Link>
+              <Link href="/new-here" className="inline-flex h-12 items-center px-2 text-[15px] text-ink/80 underline decoration-white/30 underline-offset-4 transition hover:text-doom-bright hover:decoration-doom">
+                New to Marvel? Start here
+              </Link>
             </div>
           </div>
         </div>

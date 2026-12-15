@@ -244,3 +244,45 @@ export function Explore() {
     </section>
   );
 }
+
+/** For people who've never seen a Marvel film: points to the /new-here primer. */
+export function NewHere() {
+  const glow = useSpotlight();
+  const stoneColors = ["#4f8dff", "#ffd23f", "#ff4d4d", "#b067ff", "#3ee07a", "#ff9a3c"];
+  const steps = ["Heroes, one at a time", "The Avengers assemble", "Six stones", "The Snap", "Time breaks open", "Enter Doom"];
+  const back = img(tmdb("avengers-infinity-war")?.backdrop, "w1280");
+  return (
+    <section className="pb-24" aria-labelledby="newhere-h">
+      <div className="mx-auto max-w-[1320px] px-6">
+        <Link href="/new-here" onPointerMove={glow} className="spotlight glass-strong group relative grid overflow-hidden rounded-3xl lg:grid-cols-[1.1fr_1fr]">
+          {back && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={back} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-[.14] transition-opacity duration-700 group-hover:opacity-25" />
+          )}
+          <div className="relative p-8 md:p-12">
+            <p className="mono text-[12px] tracking-[0.25em] text-doom-bright">NEW TO MARVEL?</p>
+            <h2 id="newhere-h" className="display mt-3 text-5xl md:text-7xl">No time for 80 titles?</h2>
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-muted">
+              Read the whole story before Doomsday in twelve short chapters, with pictures: the Avengers, the Infinity Stones, the Snap, the multiverse, and Doom. About ten minutes.
+            </p>
+            <div className="mt-6 flex gap-3" aria-hidden="true">
+              {stoneColors.map((c, i) => (
+                <span key={c} className="block h-5 w-5 rotate-45 rounded-[5px] transition-transform duration-500 group-hover:-translate-y-1" style={{ background: `radial-gradient(circle at 30% 30%, #fff8, ${c} 50%)`, boxShadow: `0 0 14px ${c}88`, transitionDelay: `${i * 50}ms` }} />
+              ))}
+            </div>
+            <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-doom px-6 py-3 font-medium text-black transition-colors group-hover:bg-doom-bright">Read the story so far <span className="transition-transform group-hover:translate-x-1">→</span></span>
+          </div>
+          <ol className="relative hidden flex-col justify-center gap-2 p-8 md:p-12 lg:flex">
+            {steps.map((s, i) => (
+              <li key={s} className="flex items-center gap-4 rounded-xl border border-white/5 bg-black/30 px-4 py-3 backdrop-blur transition-transform duration-500 group-hover:translate-x-1" style={{ transitionDelay: `${i * 40}ms` }}>
+                <span className="mono text-[11px] text-doom-bright">{String([1, 2, 3, 5, 7, 11][i]).padStart(2, "0")}</span>
+                <span className="text-[15px] text-ink/90">{s}</span>
+              </li>
+            ))}
+            <li className="px-4 pt-1 text-[13px] text-muted">…and six more chapters</li>
+          </ol>
+        </Link>
+      </div>
+    </section>
+  );
+}

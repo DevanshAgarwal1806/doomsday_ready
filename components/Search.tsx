@@ -30,6 +30,7 @@ const glyph: Record<string, string> = {
 };
 
 const pages: Item[] = [
+  { kind: "page", label: "New here? The story so far", sub: "Everything before Doomsday in 12 chapters", href: "/new-here" },
   { kind: "page", label: "Watch lists", sub: "Official 15 · Recommended · Deep Dive · Everything", href: "/watch" },
   { kind: "page", label: "Doom's Trail", sub: "Every Doom appearance so far", href: "/doom" },
   { kind: "page", label: "Library", sub: "All 80 films, series and specials", href: "/library" },

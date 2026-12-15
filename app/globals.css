@@ -266,3 +266,14 @@ html.lenis, html.lenis body { height: auto; }
   html { scrollbar-color: #2f7d4a #060c09; scrollbar-width: thin; }
   * { scrollbar-color: rgb(127 240 170 / 0.3) transparent; }
 }
+
+/* New-here primer: the Snap's dust-away, and the stone card pop. */
+.dust { transition: filter 1.5s ease, opacity 1.7s ease, transform 1.7s ease; }
+.dust.is-gone { filter: blur(3px) grayscale(1) brightness(1.5) sepia(.7); opacity: .14; transform: translate(10px, -8px) scale(1.04); }
+.primer-pop { animation: primer-pop .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes primer-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .dust { transition: opacity .4s; }
+  .dust.is-gone { transform: none; filter: none; }
+  .primer-pop { animation: none; }
+}
