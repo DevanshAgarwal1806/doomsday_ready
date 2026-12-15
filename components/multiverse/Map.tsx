@@ -47,10 +47,20 @@ export function Planet({ k, size, active }: { k: EarthKey; size: string; active:
   );
 }
 
-export function MultiverseMap({ children }: { children?: React.ReactNode }) {
+export function MultiverseMap() {
   const [sel, setSel] = useState<EarthKey>("616");
   const [hover, setHover] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  /** Open a universe; if the reader is deep in the previous file, bring them back to the top of the new one. */
+  const open = (k: EarthKey) => {
+    setSel(k);
+    const el = panel.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    if (top < 0 || !desktop) window.scrollTo({ top: window.scrollY + top - 112, behavior: "smooth" });
+  };
   const e = earths.find((x) => x.key === sel)!;
   const its = titles.filter((t) => t.earth === sel).sort((a, b) => (a.released ?? "").localeCompare(b.released ?? ""));
   const people = Array.from(
@@ -71,8 +81,7 @@ export function MultiverseMap({ children }: { children?: React.ReactNode }) {
 
   return (
     <div className="mx-auto grid max-w-[1320px] gap-8 px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-      <div className="overflow-hidden rounded-3xl border border-line bg-[#06100b] lg:self-start">
-      <div ref={wrap} className="relative aspect-square overflow-hidden bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)] md:aspect-[4/3.4]">
+      <div ref={wrap} className="relative aspect-square overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_at_center,#0c1f16,#030806_70%)] md:aspect-[4/3.4] lg:sticky lg:top-28 lg:self-start">
         <div className="starfield absolute inset-0" aria-hidden="true" />
         <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full border border-doom/40 bg-black/50 px-3.5 py-1.5 text-[12px] text-ink/90 backdrop-blur md:left-5 md:top-5 md:text-[13px]">
           <span className="relative flex h-2 w-2" aria-hidden="true"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-doom-bright opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-doom-bright" /></span>
@@ -106,7 +115,7 @@ export function MultiverseMap({ children }: { children?: React.ReactNode }) {
             return (
               <button
                 key={x.key}
-                onClick={() => setSel(x.key)}
+                onClick={() => open(x.key)}
                 className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2"
                 style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.r * 1.25}%` }}
                 aria-pressed={on}
@@ -126,10 +135,8 @@ export function MultiverseMap({ children }: { children?: React.ReactNode }) {
           {hover ?? "Dotted lines are crossings between universes shown on screen. Hover one to see which."}
         </div>
       </div>
-      {children && <div className="border-t border-line">{children}</div>}
-      </div>
 
-      <aside className="glass-strong rounded-3xl p-7 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
+      <aside ref={panel} className="glass-strong scroll-mt-28 rounded-3xl p-7 lg:self-start" aria-live="polite">
         <div className="mono text-[12px]" style={{ color: e.color.atmosphere }}>{e.namedIn.startsWith("Not") ? e.namedIn : `NAMED ON SCREEN IN ${e.namedIn.toUpperCase()}`}</div>
         <h2 className="display mt-2 text-6xl" style={{ color: e.color.light }}>{e.code}</h2>
         <p className="mt-1 text-lg">{e.name}</p>
