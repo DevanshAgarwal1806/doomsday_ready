@@ -63,7 +63,8 @@ export default function AboutPage() {
           <p className="mt-3">Doomsday Dossier is a non-commercial fan project. It is not affiliated with, endorsed or sponsored by Marvel Studios, The Walt Disney Company, Sony Pictures or 20th Century Studios. All characters and footage belong to their owners.</p>
           <p className="mt-3">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
           <p className="mt-3">Earth textures © Solar System Scope, licensed under CC BY 4.0.</p>
-          <p className="mt-3 text-muted">Last updated December 14, 2026.</p>
+          <p className="mt-3">We count anonymous visits with Vercel Web Analytics: no cookies, and nothing that identifies you. Your watch progress never leaves your device.</p>
+          <p className="mt-3 text-muted">Last updated December 15, 2026.</p>
         </section>
       </div>
     </>
