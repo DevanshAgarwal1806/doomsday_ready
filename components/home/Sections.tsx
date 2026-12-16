@@ -251,6 +251,8 @@ export function NewHere() {
   const glow = useSpotlight();
   // Official Doomsday art: Doom with heroes from all three universes around him.
   const back = img("/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg", "w1280");
+  // Official portrait poster: Doom in front of a green stained-glass window.
+  const portrait = img("/zhYu1P6AloNRVYS6O89sEEpruy1.jpg", "w780");
   const learn = [
     "Who the Avengers are, and why they split up",
     "What the Infinity Stones and the Snap were",
@@ -259,45 +261,47 @@ export function NewHere() {
     "Every Doom sighting so far",
   ];
   const facts: [string, string][] = [["12", "short chapters"], ["10", "minutes to read"], ["18", "years of story"], ["0", "fan theories"]];
+  const all = [...primerChapters.map((c) => ({ title: c.title, when: c.when, poster: c.poster as string | null })), { ...primerFinale, poster: null }];
+  const posterOf = (c: { poster: string | null }) => (c.poster ? img(tmdb(c.poster)?.poster, "w92") : img(doomsday.poster, "w92"));
   return (
-    <section className="pb-24" aria-labelledby="newhere-h">
+    <section className="pb-24 pt-10 md:pt-16" aria-labelledby="newhere-h">
       <div className="mx-auto max-w-[1320px] px-6">
         <div onPointerMove={glow} className="spotlight glass-strong relative overflow-hidden rounded-3xl">
-          {back && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={back} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[70%_30%] opacity-40" />
-          )}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#06100b_30%,rgb(6_16_11/.82)_55%,rgb(6_16_11/.55))] lg:bg-[linear-gradient(90deg,#06100b_34%,rgb(6_16_11/.7)_62%,rgb(6_16_11/.35))]" />
+          {/* Wide official art on desktop; a portrait Doomsday poster on phones, where the wide one crops badly. */}
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={back ?? undefined} />
+            <img src={portrait ?? undefined} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top opacity-30 lg:object-[70%_30%] lg:opacity-40" />
+          </picture>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(6_16_11/.55),#06100b_75%)] lg:bg-[linear-gradient(90deg,#06100b_34%,rgb(6_16_11/.7)_62%,rgb(6_16_11/.35))]" />
 
-          <div className="relative grid gap-10 p-7 md:p-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+          <div className="relative grid gap-8 p-6 md:p-9 lg:grid-cols-[1fr_1fr] lg:gap-12">
             <div className="flex flex-col">
               <p className="mono text-[12px] tracking-[0.25em] text-doom-bright">NEW TO MARVEL?</p>
-              <h2 id="newhere-h" className="display mt-3 text-5xl md:text-7xl">No time for 80 titles?</h2>
-              <p className="mt-5 max-w-[50ch] text-[16px] leading-relaxed text-ink/80">
-                Doomsday pulls together heroes from three universes and eighteen years of films. If you haven’t kept up, start here: what happened, who everyone is, and why Doom matters, told as a short illustrated story instead of a wall of text.
+              <h2 id="newhere-h" className="display mt-2 text-5xl leading-[0.95] lg:text-[56px]">No time for 80 titles?</h2>
+              <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-ink/80">
+                Doomsday pulls together heroes from three universes and eighteen years of films. Catch up here: what happened, who everyone is and why Doom matters, as a short illustrated story.
               </p>
 
-              <dl className="mt-7 grid max-w-[520px] grid-cols-4 gap-2">
+              <dl className="mt-5 grid max-w-[480px] grid-cols-4 gap-2">
                 {facts.map(([n, l]) => (
-                  <div key={l} className="rounded-xl border border-white/10 bg-black/30 px-3 py-3">
+                  <div key={l} className="rounded-xl border border-white/10 bg-black/30 px-3 py-2.5">
                     <dt className="sr-only">{l}</dt>
-                    <dd className="display text-3xl leading-none text-doom-bright">{n}</dd>
-                    <dd className="mt-1 text-[11.5px] leading-tight text-muted">{l}</dd>
+                    <dd className="display text-[26px] leading-none text-doom-bright">{n}</dd>
+                    <dd className="mt-1 text-[11px] leading-tight text-muted">{l}</dd>
                   </div>
                 ))}
               </dl>
 
-              <p className="mono mt-8 text-[11px] tracking-[0.2em] text-muted">YOU’LL KNOW</p>
-              <ul className="mt-3 flex flex-col gap-2">
+              <ul className="mt-5 hidden grid-cols-2 gap-x-5 gap-y-1.5 md:grid">
                 {learn.map((x) => (
-                  <li key={x} className="flex items-start gap-3 text-[15px] text-ink/90">
-                    <svg width="16" height="16" viewBox="0 0 16 16" className="mt-1 shrink-0 text-doom-bright" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <li key={x} className="flex items-start gap-2 text-[13.5px] leading-snug text-ink/85">
+                    <svg width="14" height="14" viewBox="0 0 16 16" className="mt-[3px] shrink-0 text-doom-bright" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     {x}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link href="/new-here" className="group inline-flex items-center gap-2 rounded-full bg-doom px-6 py-3 font-medium text-black transition-colors hover:bg-doom-bright">
                   Read the story so far <span className="transition-transform group-hover:translate-x-1">→</span>
                 </Link>
@@ -305,21 +309,40 @@ export function NewHere() {
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="mono text-[11px] tracking-[0.2em] text-muted">THE CHAPTERS</p>
-              <ol className="mt-3 grid gap-2 sm:grid-cols-2">
-                {[...primerChapters.map((c) => ({ title: c.title, when: c.when, poster: c.poster as string | null })), { ...primerFinale, poster: null }].map((c, i) => {
-                  const p = c.poster ? img(tmdb(c.poster)?.poster, "w92") : img(doomsday.poster, "w92");
+              {/* Phones: one swipeable row of posters */}
+              <ol className="-mx-6 mt-3 flex gap-2 overflow-x-auto px-6 pb-1 lg:hidden" data-lenis-prevent-vertical>
+                {all.map((c, i) => {
+                  const p = posterOf(c);
                   return (
-                    <li key={c.title}>
-                      <Link href={`/new-here#ch-${i + 1}`} className="group flex items-center gap-3 rounded-xl border border-white/[.06] bg-black/35 p-2 pr-3 backdrop-blur transition hover:border-doom/40 hover:bg-black/50">
+                    <li key={c.title} className="w-[84px] shrink-0">
+                      <Link href={`/new-here#ch-${i + 1}`} className="block">
                         {p && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p} alt="" loading="lazy" className="h-12 w-8 shrink-0 rounded object-cover" />
+                          <img src={p} alt="" loading="lazy" className="h-[120px] w-[84px] rounded-lg object-cover ring-1 ring-white/10" />
+                        )}
+                        <span className="mono mt-1.5 block text-[10px] text-doom-bright">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="block text-[12px] leading-tight text-ink/85">{c.title}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+              {/* Desktop: compact two-column list */}
+              <ol className="mt-3 hidden grid-cols-2 gap-1.5 lg:grid">
+                {all.map((c, i) => {
+                  const p = posterOf(c);
+                  return (
+                    <li key={c.title}>
+                      <Link href={`/new-here#ch-${i + 1}`} className="group flex items-center gap-2.5 rounded-lg border border-white/[.06] bg-black/35 p-1.5 pr-2.5 backdrop-blur transition hover:border-doom/40 hover:bg-black/50">
+                        {p && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={p} alt="" loading="lazy" className="h-10 w-7 shrink-0 rounded object-cover" />
                         )}
                         <span className="min-w-0">
-                          <span className="mono block text-[10px] tracking-[0.15em] text-doom-bright">{String(i + 1).padStart(2, "0")} · {c.when.replace(" (in the story)", "")}</span>
-                          <span className="block truncate text-[14px] text-ink/90 group-hover:text-ink">{c.title}</span>
+                          <span className="mono block text-[9.5px] tracking-[0.12em] text-doom-bright">{String(i + 1).padStart(2, "0")} · {c.when.replace(" (in the story)", "")}</span>
+                          <span className="block truncate text-[13px] text-ink/90 group-hover:text-ink">{c.title}</span>
                         </span>
                       </Link>
                     </li>
