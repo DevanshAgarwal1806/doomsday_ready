@@ -283,3 +283,17 @@ html.lenis, html.lenis body { height: auto; }
 .heartbeat { animation: heartbeat 1.6s ease-in-out infinite; }
 @keyframes heartbeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .heartbeat { animation: none; } }
+
+/* Home loading screen: contents drift up and fade, then the panel lifts off the hero. */
+.site-loader { clip-path: inset(0 0 0 0); }
+.site-loader .loader-mark { animation: loader-pulse 1.6s ease-in-out infinite; }
+.site-loader.is-leaving { animation: loader-lift .9s cubic-bezier(.7,0,.2,1) .15s forwards; }
+.site-loader.is-leaving .loader-inner { animation: loader-out .35s ease-in forwards; }
+@keyframes loader-lift { to { clip-path: inset(0 0 100% 0); } }
+@keyframes loader-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes loader-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-loader.is-leaving { animation: loader-fade .4s ease forwards; }
+  .site-loader .loader-mark { animation: none; }
+  @keyframes loader-fade { to { opacity: 0; } }
+}

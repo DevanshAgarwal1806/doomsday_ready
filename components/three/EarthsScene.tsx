@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable react-hooks/immutability -- Three.js objects and uniforms are mutated every frame by design (R3F useFrame). */
 
-import { Suspense, useMemo, useRef, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars, useTexture } from "@react-three/drei";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
@@ -191,9 +191,14 @@ function Rig() {
   return null;
 }
 
-function Worlds({ progress, hi }: { progress: MutableRefObject<number>; hi: boolean }) {
+function Worlds({ progress, hi, onReady }: { progress: MutableRefObject<number>; hi: boolean; onReady?: () => void }) {
   const src = hi ? HI : LO;
   const [day, night, clouds] = useTexture([src.day, src.night, src.clouds]);
+  // Textures are in (Suspense resolved). Wait two frames so the first textured frame is on screen.
+  useEffect(() => {
+    let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => onReady?.()); });
+    return () => cancelAnimationFrame(id);
+  }, [onReady]);
   useMemo(() => {
     day.colorSpace = THREE.SRGBColorSpace;
     night.colorSpace = THREE.SRGBColorSpace;
@@ -213,8 +218,22 @@ function Worlds({ progress, hi }: { progress: MutableRefObject<number>; hi: bool
   );
 }
 
-export default function EarthsScene({ progress }: { progress: MutableRefObject<number> }) {
+type SceneProps = {
+  progress: MutableRefObject<number>;
+  /** 0–1 as the Earth textures download. */
+  onLoadProgress?: (p: number) => void;
+  /** Called once the textured Earths have rendered. */
+  onReady?: () => void;
+};
+
+export default function EarthsScene({ progress, onLoadProgress, onReady }: SceneProps) {
   const hi = typeof window !== "undefined" && window.innerWidth > 900;
+  useEffect(() => {
+    const m = THREE.DefaultLoadingManager;
+    const prev = m.onProgress;
+    m.onProgress = (_url, loaded, total) => onLoadProgress?.(total ? loaded / total : 0);
+    return () => { m.onProgress = prev; };
+  }, [onLoadProgress]);
   return (
     <Canvas
       dpr={[1, hi ? 1.75 : 1.25]}
@@ -226,7 +245,7 @@ export default function EarthsScene({ progress }: { progress: MutableRefObject<n
       <ambientLight intensity={0.08} />
       <Stars radius={120} depth={60} count={hi ? 6000 : 2500} factor={4} saturation={0} fade speed={0.6} />
       <Suspense fallback={null}>
-        <Worlds progress={progress} hi={hi} />
+        <Worlds progress={progress} hi={hi} onReady={onReady} />
       </Suspense>
       <Rig />
       <EffectComposer multisampling={0}>

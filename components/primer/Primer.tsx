@@ -13,6 +13,7 @@ import { Planet } from "@/components/multiverse/Map";
 import { SourceLine } from "@/components/Stamp";
 import { Countdown } from "@/components/Countdown";
 import type { EarthKey } from "@/data/types";
+import { chapterMeta } from "@/data/primer";
 
 /* ---------- small helpers ---------- */
 
@@ -420,7 +421,7 @@ type Chapter = { id: string; when: string; title: string; body: React.ReactNode;
 
 const chapters: Chapter[] = [
   {
-    id: "heroes", when: "2008–2011", title: "Heroes, one at a time",
+    ...chapterMeta("heroes"),
     body: <>
       <p>It starts small. Billionaire Tony Stark builds an armoured suit and tells the world, “I am Iron Man.” Bruce Banner turns into the Hulk when he gets angry. Thor, a god from the realm of Asgard, is banished to Earth. Steve Rogers, a frail young man in World War II, is turned into a super-soldier, Captain America, then frozen in ice and wakes up almost 70 years later.</p>
       <p>Each gets his own film. And in the scenes after the credits, Nick Fury of the spy agency S.H.I.E.L.D. keeps turning up to talk about something he calls the Avengers Initiative.</p>
@@ -429,7 +430,7 @@ const chapters: Chapter[] = [
     seen: ["iron-man", "thor", "captain-america-the-first-avenger"], src: "Iron Man (2008) to Captain America: The First Avenger (2011)",
   },
   {
-    id: "assemble", when: "2012", title: "The Avengers assemble",
+    ...chapterMeta("assemble"),
     body: <>
       <p>Thor’s adopted brother Loki, the god of mischief, steals the Tesseract, a cube of unlimited energy. He uses it to open a hole in the sky above New York and lets an alien army through.</p>
       <p>Fury pulls six very different people into one team to stop him. They barely get along, but they win. This is the team everything else grows out of.</p>
@@ -438,7 +439,7 @@ const chapters: Chapter[] = [
     seen: ["the-avengers"], src: "The Avengers (2012)",
   },
   {
-    id: "stones", when: "2011–2018", title: "Six stones, one villain",
+    ...chapterMeta("stones"),
     body: <>
       <p>That cube turns out to hold one of six Infinity Stones. Each controls one part of existence: space, mind, reality, power, time and soul. Film after film, another one turns up.</p>
       <p>Watching all of it is Thanos, a warlord from space. His plan: collect all six in a golden gauntlet and, with a snap of his fingers, wipe out half of all life in the universe.</p>
@@ -447,7 +448,7 @@ const chapters: Chapter[] = [
     seen: ["the-avengers", "guardians-of-the-galaxy", "doctor-strange"], src: "The Infinity Saga (2011–2018)",
   },
   {
-    id: "split", when: "2016", title: "The team breaks up",
+    ...chapterMeta("split"),
     body: <>
       <p>After the Avengers’ battles leave cities in ruins, the world’s governments want them under United Nations control. Tony agrees to sign the Sokovia Accords. Steve refuses.</p>
       <p>When his oldest friend, Bucky Barnes, brainwashed for decades into the assassin called the Winter Soldier, is blamed for a bombing, Steve protects him. The Avengers end up fighting each other, and the team falls apart.</p>
@@ -456,7 +457,7 @@ const chapters: Chapter[] = [
     seen: ["captain-america-the-winter-soldier", "captain-america-civil-war"], src: "Captain America: Civil War (2016)",
   },
   {
-    id: "snap", when: "2018", title: "The Snap",
+    ...chapterMeta("snap"),
     body: <>
       <p>Thanos comes for the stones, and the scattered heroes can’t stop him. He gets all six and snaps his fingers.</p>
       <p>Half of all living things turn to dust, heroes included. The film ends with Thanos watching a sunrise, his work done. For audiences in 2018, that was the cliffhanger.</p>
@@ -465,7 +466,7 @@ const chapters: Chapter[] = [
     seen: ["avengers-infinity-war"], src: "Avengers: Infinity War (2018)",
   },
   {
-    id: "endgame", when: "2023 (in the story)", title: "Undoing it, and the cost",
+    ...chapterMeta("endgame"),
     body: <>
       <p>Five years later, Scott Lang (Ant-Man) escapes the Quantum Realm, and the survivors realise they can use it to travel in time. They go back into their own past to borrow the stones, and Bruce Banner snaps everyone back. People call the vanishing and the return “the Blip.”</p>
       <p>It costs them. Natasha Romanoff gives her life for the Soul Stone. Tony Stark makes the final snap that destroys Thanos and his army, and it kills him. Steve returns the stones, stays in the past to live a life with Peggy Carter, and comes back an old man to hand his shield to Sam Wilson.</p>
@@ -474,7 +475,7 @@ const chapters: Chapter[] = [
     seen: ["avengers-endgame", "the-falcon-and-the-winter-soldier"], src: "Avengers: Endgame (2019)",
   },
   {
-    id: "branches", when: "2021–2023", title: "Time breaks open",
+    ...chapterMeta("branches"),
     body: <>
       <p>During the time heist, a version of Loki from 2012 escapes with the Tesseract. He’s arrested by the Time Variance Authority (TVA), an agency outside time that keeps one “Sacred Timeline” and erases any branch that splits off. People like this Loki, who drift off the path, they call variants.</p>
       <p>Loki and Sylvie, another variant of him, find the man running the TVA, He Who Remains. Sylvie kills him, and the single timeline splits into endless branches: a multiverse. In the end, Loki takes a seat at the end of time to hold them all together.</p>
@@ -483,7 +484,7 @@ const chapters: Chapter[] = [
     seen: ["loki"], src: "Loki (2021–2023)",
   },
   {
-    id: "multiverse", when: "2021–2022", title: "Other universes come calling",
+    ...chapterMeta("multiverse"),
     body: <>
       <p>Peter Parker (Spider-Man) asks Doctor Strange for a spell to make the world forget he is Spider-Man. It goes wrong, and villains from other universes come through, followed by two other Peter Parkers. In earlier films, they were the stars of their own Spider-Man series.</p>
       <p>To fix it, Strange makes the whole world forget Peter Parker ever existed. Soon after, Strange learns about incursions, which happen when two universes collide and one is destroyed.</p>
@@ -492,7 +493,7 @@ const chapters: Chapter[] = [
     seen: ["spider-man-no-way-home", "doctor-strange-multiverse-of-madness"], src: "Spider-Man: No Way Home (2021); Multiverse of Madness (2022)",
   },
   {
-    id: "teams", when: "2021–2025", title: "New faces, new teams",
+    ...chapterMeta("teams"),
     body: <>
       <p>A new generation steps up. Sam Wilson takes the name Captain America. After T’Challa’s death, his sister Shuri becomes Black Panther and protects Wakanda.</p>
       <p>A group of misfits led by Yelena Belova, Natasha’s sister, gets thrown together as the Thunderbolts. By the end of their film, they are announced to the world as the New Avengers. Doomsday’s official synopsis names all three groups.</p>
@@ -501,7 +502,7 @@ const chapters: Chapter[] = [
     seen: ["black-panther-wakanda-forever", "captain-america-brave-new-world", "thunderbolts"], src: "Wakanda Forever (2022); Brave New World, Thunderbolts* (2025)",
   },
   {
-    id: "worlds", when: "2024–2025", title: "Two more worlds",
+    ...chapterMeta("worlds"),
     body: <>
       <p>Two other universes from Marvel’s films now matter. Earth-10005 is the world of the old X-Men films, from <em>X-Men</em> (2000) onward. <em>Deadpool &amp; Wolverine</em> names it, and the TVA calls it a universe in danger of dying.</p>
       <p>Earth-828 is a retro-futurist world where the Fantastic Four are the only heroes. In <em>First Steps</em>, they save it from the planet-eater Galactus. Heroes from both worlds are in Doomsday’s official cast.</p>
@@ -510,7 +511,7 @@ const chapters: Chapter[] = [
     seen: ["x-men", "deadpool-and-wolverine", "the-fantastic-four-first-steps"], src: "Deadpool & Wolverine (2024); The Fantastic Four: First Steps (2025)",
   },
   {
-    id: "doom", when: "2025–2026", title: "Enter Doom",
+    ...chapterMeta("doom"),
     body: <>
       <p>Victor von Doom, the Fantastic Four’s great enemy in the comics, is played by Robert Downey Jr., the same actor who played Tony Stark. Marvel announced it officially.</p>
       <p>On screen, he has so far been glimpsed only in post-credit scenes and short new scenes, and some scenes only hint at him. Here is every clue so far. Tap one for the full case file.</p>

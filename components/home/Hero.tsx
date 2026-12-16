@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Countdown } from "@/components/Countdown";
@@ -10,11 +10,15 @@ import { Stamp } from "@/components/Stamp";
 import { img } from "@/lib/tmdb";
 import { synopsis } from "@/data/facts";
 import { titles } from "@/data/titles";
+import { Loader } from "@/components/home/Loader";
+import { useScrollLock } from "@/lib/scrollLock";
+import { boot } from "@/lib/boot";
 
 const EarthsScene = dynamic(() => import("@/components/three/EarthsScene"), { ssr: false });
 
 /** Fan poster of Doom from TMDB (images may be fan art; facts may not). */
 const DOOM_ART = "/5lqTP2YmjHA7O7TxDrkxo3eUKxo.jpg";
+
 
 export function Hero() {
   const wrap = useRef<HTMLElement>(null);
@@ -24,6 +28,37 @@ export function Hero() {
   const line = useRef<HTMLParagraphElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const doomImg = useRef<HTMLImageElement>(null);
+
+  // ---- Loading: the hero waits for Doom, the Earth textures and the fonts, then reveals itself.
+  // The loading screen only shows when the site is opened fresh on this page, not when arriving from another page.
+  const [loading, setLoading] = useState(() => !boot.done);
+  const [revealed, setRevealed] = useState(() => boot.done);
+  const [doomReady, setDoomReady] = useState(false);
+  const [earthsReady, setEarthsReady] = useState(false);
+  const [fontsReady, setFontsReady] = useState(false);
+  const [sceneP, setSceneP] = useState(0);
+  const [minWait, setMinWait] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  useScrollLock(loading);
+
+  useEffect(() => {
+    let first = true;
+    try { first = !sessionStorage.getItem("dd:seen"); sessionStorage.setItem("dd:seen", "1"); } catch {}
+    const a = setTimeout(() => setMinWait(true), first ? 900 : 250);
+    const b = setTimeout(() => setTimedOut(true), 7000); // never hold anyone longer than this
+    document.fonts?.ready.then(() => setFontsReady(true)).catch(() => setFontsReady(true));
+    // The Doom image may have finished before React attached onLoad.
+    if (doomImg.current?.complete && doomImg.current.naturalWidth) setDoomReady(true);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, []);
+
+  const onSceneProgress = useCallback((p: number) => setSceneP(p), []);
+  const onSceneReady = useCallback(() => setEarthsReady(true), []);
+  const onLoaderLeave = useCallback(() => setRevealed(true), []);
+  const onLoaderGone = useCallback(() => setLoading(false), []);
+  const loadTarget = (fontsReady ? 0.1 : 0) + (doomReady ? 0.25 : 0) + (earthsReady ? 0.65 : sceneP * 0.6);
+  const allReady = timedOut || (minWait && doomReady && earthsReady && fontsReady);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -37,17 +72,8 @@ export function Hero() {
         onUpdate: (s) => (progress.current = s.progress),
       });
       if (reduce) return;
-      // Intro
-      gsap.from(title.current, { yPercent: 18, opacity: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
-      gsap.from(doom.current, { scale: 1.12, opacity: 0, duration: 2.2, ease: "expo.out" });
-      gsap.from(bar.current, { y: 40, opacity: 0, duration: 1.2, ease: "expo.out", delay: 0.7 });
       // Scroll choreography
       const tl = gsap.timeline({ scrollTrigger: { trigger: wrap.current, start: "top top", end: "bottom bottom", scrub: 0.6 } });
-      gsap.from(ring.current, { scale: 0.2, opacity: 0, duration: 2.4, ease: "expo.out", delay: 0.3 });
-      gsap.utils.toArray<HTMLElement>("[data-float]").forEach((el, i) => {
-        gsap.from(el, { y: 30, opacity: 0, duration: 1.2, delay: 1 + i * 0.15, ease: "expo.out" });
-        gsap.to(el, { y: "+=10", duration: 3 + i, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2 });
-      });
       tl.to(ring.current, { scale: 1.6, opacity: 0, ease: "none" }, 0)
         .to("[data-float]", { opacity: 0, ease: "none", duration: 0.3 }, 0)
         .to(doom.current, { scale: 1.14, yPercent: -6, ease: "none" }, 0)
@@ -58,6 +84,22 @@ export function Hero() {
     }, wrap);
     return () => ctx.revert();
   }, []);
+
+  // Intro: plays as the loading screen lifts (or straight away when arriving from another page).
+  useEffect(() => {
+    if (!revealed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from(title.current, { yPercent: 18, opacity: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
+      gsap.from(doom.current, { scale: 1.12, opacity: 0, duration: 2.2, ease: "expo.out" });
+      gsap.from(bar.current, { y: 40, opacity: 0, duration: 1.2, ease: "expo.out", delay: 0.7 });
+      gsap.from(ring.current, { scale: 0.2, opacity: 0, duration: 2.4, ease: "expo.out", delay: 0.3 });
+      gsap.utils.toArray<HTMLElement>("[data-float]").forEach((el, i) => {
+        gsap.from(el, { y: 30, opacity: 0, duration: 1.2, delay: 1 + i * 0.15, ease: "expo.out" });
+        gsap.to(el, { y: "+=10", duration: 3 + i, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2 });
+      });
+    }, wrap);
+    return () => ctx.revert();
+  }, [revealed]);
 
   // Pointer parallax on Doom
   useEffect(() => {
@@ -74,8 +116,13 @@ export function Hero() {
 
   return (
     <section ref={wrap} className="relative h-[240vh]" aria-label="Avengers: Doomsday">
+      {/* Outside the pinned panel (which forms its own layer), so it can cover the nav too. */}
+      {loading && <Loader target={loadTarget} ready={allReady} onLeave={onLoaderLeave} onGone={onLoaderGone} />}
+      <noscript><style>{".site-loader{display:none}"}</style></noscript>
       <div className="sticky top-0 h-svh overflow-hidden bg-[radial-gradient(120%_80%_at_50%_30%,#0d2418_0%,#050b08_60%)]">
-        <EarthsScene progress={progress} />
+        <div className="absolute inset-0 transition-opacity duration-[1400ms] ease-out" style={{ opacity: earthsReady ? 1 : 0 }}>
+          <EarthsScene progress={progress} onLoadProgress={onSceneProgress} onReady={onSceneReady} />
+        </div>
 
         {/* Giant wordmark, behind Doom */}
         <div className="pointer-events-none absolute inset-x-0 top-[14svh] z-[1] flex flex-col items-center">
@@ -124,10 +171,14 @@ export function Hero() {
           <div className="relative h-full aspect-[2/3] max-w-[110vw]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              ref={doomImg}
+              onLoad={() => setDoomReady(true)}
+              onError={() => setDoomReady(true)}
               src={img(DOOM_ART, "w1280") ?? ""}
               alt="Doctor Doom in his green hood and cloak, rising out of green smoke (fan poster)"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-opacity duration-700"
               style={{
+                opacity: doomReady ? 1 : 0,
                 maskImage: "radial-gradient(ellipse 46% 58% at 50% 42%, #000 52%, transparent 100%)",
                 WebkitMaskImage: "radial-gradient(ellipse 46% 58% at 50% 42%, #000 52%, transparent 100%)",
               }}

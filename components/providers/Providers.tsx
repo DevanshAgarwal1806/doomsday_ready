@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import Lenis from "lenis";
 import { registerLenis } from "@/lib/scrollLock";
+import { boot } from "@/lib/boot";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -33,6 +34,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [watched, setWatched] = useState<Set<string>>(new Set());
   const [ready, setReady] = useState(false);
   const [mode, setModeState] = useState<"smart" | "off">("smart");
+
+  // After the first render, the app counts as booted (see lib/boot.ts).
+  useEffect(() => {
+    boot.done = true;
+  }, []);
 
   // Load saved state (+ accept a shared progress link: ?w=slug,slug)
   useEffect(() => {
