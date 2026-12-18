@@ -68,6 +68,7 @@ export const titles: Title[] = [
   t({ slug: "wonder-man", title: "Wonder Man", year: 2026, released: "2026-01-27", kind: "series", franchise: "mcu", phase: 6, earth: "616", story: 485, relevance: 1, tmdb: { type: "tv", query: "Wonder Man", year: 2026 } }),
   t({ slug: "the-punisher-one-last-kill", title: "The Punisher: One Last Kill", year: 2026, released: "2026-05-12", kind: "special", franchise: "mcu", phase: 6, earth: "616", story: 490, relevance: 1, tmdb: { type: "movie", query: "The Punisher: One Last Kill", year: 2026 } }),
   t({ slug: "visionquest", title: "VisionQuest", year: 2026, released: "2026-10-13", kind: "series", franchise: "mcu", phase: 6, earth: "616", story: 510, relevance: 3, tmdb: { type: "tv", query: "VisionQuest", year: 2026 } }),
+  t({ slug: "avengers-doomsday", title: "Avengers: Doomsday", year: 2026, released: "2026-12-18", kind: "film", franchise: "mcu", phase: 6, earth: "828", story: 520, relevance: 3, tmdb: { type: "movie", query: "Avengers: Doomsday", year: 2026, id: 1003596 } }),
 
   // ── Netflix Defenders series ──
   t({ slug: "daredevil", title: "Daredevil", year: 2015, released: "2015-04-10", kind: "series", franchise: "netflix", earth: "616", story: 135, relevance: 1, tmdb: { type: "tv", query: "Marvel's Daredevil", year: 2015 }, note: "Seasons 1–3" }),

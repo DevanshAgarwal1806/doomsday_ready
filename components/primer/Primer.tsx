@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { SpoilerText } from "@/components/SpoilerText";
 import { tmdb, img } from "@/lib/tmdb";
 import { profileFor } from "@/lib/people";
 import { titles } from "@/data/titles";
@@ -587,6 +588,13 @@ export function Primer() {
           <blockquote className="serif mx-auto mt-8 max-w-[60ch] text-xl leading-relaxed text-ink/90 md:text-2xl">“{synopsis.excerpt.replace(/^In “Avengers: Doomsday,” /, "")}”</blockquote>
           <div className="mt-4 flex justify-center"><SourceLine kind="official" refText={synopsis.source.ref} url={synopsis.source.url} /></div>
           <div className="mt-10 flex justify-center"><Countdown /></div>
+          <div className="mx-auto mt-12 max-w-[560px] rounded-3xl border border-alarm/25 bg-alarm/[.06] p-6 text-left">
+            <p className="mono text-[11px] tracking-[0.2em] text-alarm">ALREADY SEEN IT?</p>
+            <SpoilerText slug="avengers-doomsday" as="p" className="serif mt-3 text-[17px] leading-relaxed text-ink/90">
+              Doom wins. He caused the collapse himself, kills Thor, takes Steve prisoner, and when the last two Earths collide he builds a new world and rules it as God Emperor.
+            </SpoilerText>
+            <Link href="/doomsday" className="mt-4 inline-block text-[14px] text-doom-bright hover:underline">The spoiler file: who dies, the worlds lost, every credits scene →</Link>
+          </div>
           <p className="mx-auto mt-12 max-w-[50ch] text-muted">That’s the story so far. Want to see it for yourself?</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/watch?list=official" className="rounded-full bg-doom px-6 py-3 font-medium text-black transition-colors hover:bg-doom-bright">Start the official 15 →</Link>

@@ -5,6 +5,7 @@
  *
  *   npx tsx scripts/fetch-wiki.ts            (everything)
  *   npx tsx scripts/fetch-wiki.ts titles     (titles only)
+ *   npx tsx scripts/fetch-wiki.ts titles avengers-doomsday   (refresh one title, keep the rest)
  *   npx tsx scripts/fetch-wiki.ts chars      (characters only)
  *
  * Text is Wikipedia's, licensed CC BY-SA 4.0. The site credits and links the exact
@@ -113,8 +114,9 @@ function episodes(items: ReturnType<typeof walk>, season?: string) {
 }
 
 async function titlesRun() {
-  const out: Record<string, { sources: Source[]; plot?: string[]; episodes?: ReturnType<typeof episodes> }> = {};
-  for (const [slug, arts] of Object.entries(titleArticles)) {
+  const only = process.argv[3] ? new Set(process.argv[3].split(",")) : null;
+  const out: Record<string, { sources: Source[]; plot?: string[]; episodes?: ReturnType<typeof episodes> }> = only ? JSON.parse(readFileSync("data/wiki-plots.json", "utf8")) : {};
+  for (const [slug, arts] of Object.entries(titleArticles).filter(([s]) => !only || only.has(s))) {
     const entry: (typeof out)[string] = { sources: [] };
     for (const a of arts) {
       const p = await page(a);

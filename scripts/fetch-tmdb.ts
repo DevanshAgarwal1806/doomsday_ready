@@ -2,6 +2,7 @@
 /**
  * Pulls posters, backdrops, runtimes and credited cast from TMDB for every title,
  * and writes data/tmdb.json. Run with:  npx tsx scripts/fetch-tmdb.ts
+ * To refresh some titles only (keeping the rest):  npx tsx scripts/fetch-tmdb.ts --only slug,slug
  * Needs TMDB_READ_TOKEN in .env.local (never committed).
  * This product uses the TMDB API but is not endorsed or certified by TMDB.
  */
@@ -43,8 +44,10 @@ async function findId(type: "movie" | "tv", query: string, year?: number): Promi
 type Cast = { name: string; character: string; profile: string | null };
 
 async function main() {
-  const out: Record<string, any> = {};
-  for (const t of titles) {
+  const i = process.argv.indexOf("--only");
+  const only = i > 0 ? new Set(process.argv[i + 1]?.split(",")) : null;
+  const out: Record<string, any> = only ? JSON.parse(readFileSync("data/tmdb.json", "utf8")) : {};
+  for (const t of titles.filter((x) => !only || only.has(x.slug))) {
     const id = t.tmdb.id ?? (await findId(t.tmdb.type, t.tmdb.query, t.tmdb.year));
     if (!id) { console.warn(`!! not found: ${t.slug}`); continue; }
     const base = t.tmdb.type;

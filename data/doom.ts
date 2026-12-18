@@ -88,6 +88,16 @@ export const doomCases: DoomCase[] = [
       "Wong searches the Sanctum Sanctorum. Doctor Strange breaks through a mirror to reach him and says the multiverse is collapsing, and it wasn't his doing. Whoever is causing the incursions, he says, is taking the people who could stop them: Banner, Danvers, and now him. A portal opens, and green energy surges at them both. The scene cuts out.",
     source: os("Spider-Man: Brand New Day (2026 re-release), post-credits scene"),
   },
+  {
+    no: "09",
+    date: "2026-12-18",
+    title: "God Emperor",
+    where: "Avengers: Doomsday",
+    titleSlug: "avengers-doomsday",
+    shown:
+      "Doom is revealed as the cause of the collapse: he killed Loki and tore out his World Heart, blaming Steve and Peggy for the accident that killed his wife and son. He kills Thor, takes Steve prisoner and, as Earth-616 and Earth-828 collide, sacrifices Steve and Peggy’s son, James, to complete his ritual. From the wreckage he builds a new world and rules it as God Emperor, with the altered Fantastic Four at his side.",
+    source: os("Avengers: Doomsday (2026), per Wikipedia’s plot summary"),
+  },
 ];
 
 /** Comics primer: published Marvel comics are an official source. */

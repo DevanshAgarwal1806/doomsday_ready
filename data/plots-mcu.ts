@@ -331,6 +331,28 @@ export const plotsMcu: Record<string, PlotEntry> = {
       ],
     },
   },
+  "avengers-doomsday": {
+    short: "As the multiverse collapses, heroes from three universes come together to face Doctor Doom.",
+    full: [
+      "From the official synopsis: beloved heroes from three distinct universes are set on a deadly collision course, facing an existential threat unlike anything they have ever encountered. (Paraphrased from Disney’s synopsis.)",
+      "The full plot is below, and our spoiler file covers who dies, the worlds that are lost and the credits scenes.",
+    ],
+    official: { ref: "Disney — Avengers: Doomsday official synopsis", url: "https://movies.disney.com/avengers-doomsday" },
+    recap: {
+      text: [
+        "Doctor Doom wins. As the last universes collide, he reshapes what is left into a new world and rules it as God Emperor.",
+        "Thor faces Doom and is killed after hesitating at the sight of Doom’s face, which is Tony Stark’s.",
+        "Doom sacrifices James, Steve and Peggy’s son, in his ritual, and Steve ends the film as his prisoner.",
+        "In the final scene before the credits, a Stark Solutions pod crash-lands on Doom’s new world, carrying a variant of Tony Stark played by Robert Downey Jr.",
+      ],
+      sources: [
+        { ref: "Tom’s Guide", url: "https://www.tomsguide.com/entertainment/movies/avengers-doomsday-ending-and-post-credits-scene-explained-what-it-means-for-secret-wars" },
+        { ref: "Screen Rant", url: "https://screenrant.com/avengers-doomsday-ending-explained/" },
+        { ref: "Looper", url: "https://www.looper.com/2346605/avengers-doomsday-post-credits-scenes-explained-breakdown/" },
+        { ref: "9to5Marvel", url: "https://www.9to5marvel.com/avengers-doomsday-post-credits-scenes-explained/" },
+      ],
+    },
+  },
   "avengers-endgame-encore": {
     short: "Avengers: Endgame back in theaters, with new scenes that lead into Avengers: Doomsday.",
     full: [

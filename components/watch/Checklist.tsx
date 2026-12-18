@@ -50,6 +50,35 @@ function Ring({ pct, size = 132 }: { pct: number; size?: number }) {
   );
 }
 
+/** The film itself, after every list but "Everything" (which already includes it). */
+function FinishLine() {
+  const { watched, toggle } = useWatch();
+  const on = watched.has("avengers-doomsday");
+  const p = img(tmdb("avengers-doomsday")?.poster, "w154");
+  return (
+    <div className="mt-6 flex items-center gap-4 rounded-2xl border border-doom/30 bg-doom/[.07] p-4 sm:p-5">
+      <button
+        onClick={() => toggle("avengers-doomsday")}
+        aria-pressed={on}
+        aria-label={on ? "Unmark Avengers: Doomsday" : "Mark Avengers: Doomsday as watched"}
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 transition ${on ? "border-doom bg-doom" : "border-doom/60 hover:border-doom-bright"}`}
+      >
+        {on && <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#04110a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+      </button>
+      {p && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={p} alt="" loading="lazy" className="h-[84px] w-[56px] shrink-0 rounded-md object-cover" />
+      )}
+      <div className="min-w-0 flex-1">
+        <p className="mono text-[11px] tracking-[0.2em] text-doom-bright">THE FINISH LINE · IN THEATERS NOW</p>
+        <p className="display mt-1 text-2xl leading-tight md:text-3xl">Avengers: Doomsday</p>
+        <p className="mt-1 text-[13px] text-muted">{on ? "Seen it. Doomsday spoilers are open across the site." : "Tick it once you've seen it to open up Doomsday spoilers across the site."}</p>
+      </div>
+      <Link href="/doomsday" className="glass hidden h-10 shrink-0 items-center rounded-full px-4 text-[13px] hover:text-doom-bright sm:inline-flex">Spoiler file →</Link>
+    </div>
+  );
+}
+
 export function Checklist() {
   const params = useSearchParams();
   const router = useRouter();
@@ -172,6 +201,7 @@ export function Checklist() {
         </aside>
 
         {/* Rows */}
+        <div className="min-w-0">
         <ol className="flex flex-col gap-3">
           {shown.map((t, i) => {
             const on = watched.has(t.slug);
@@ -239,6 +269,8 @@ export function Checklist() {
           })}
           {shown.length === 0 && <li className="glass rounded-2xl p-10 text-center text-muted">All done. You&apos;re Doomsday-ready.</li>}
         </ol>
+        {key !== "all" && <FinishLine />}
+        </div>
       </div>
 
       {celebrate && (

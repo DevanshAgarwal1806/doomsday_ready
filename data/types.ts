@@ -71,6 +71,8 @@ export interface Earth {
   story?: string[];
   /** The latest title the story paragraphs spoil (for the spoiler shield). */
   storySpoils?: string;
+  /** What happens to this universe in Avengers: Doomsday (spoiler, from Wikipedia's plot). */
+  afterDoomsday?: string;
   source: Source;
 }
 

@@ -59,6 +59,7 @@ export const titleArticles: Record<string, string[]> = {
   "wonder-man": ["Wonder Man (TV series)"],
   "the-punisher-one-last-kill": ["The Punisher: One Last Kill"],
   visionquest: ["VisionQuest"],
+  "avengers-doomsday": ["Avengers: Doomsday"],
   daredevil: ["Daredevil season 1", "Daredevil season 2", "Daredevil season 3"],
   "jessica-jones": ["Jessica Jones season 1", "Jessica Jones season 2", "Jessica Jones season 3"],
   "luke-cage": ["Luke Cage season 1", "Luke Cage season 2"],

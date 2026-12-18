@@ -14,6 +14,7 @@ export const earths: Earth[] = [
       "Since then it has been visited from other universes again and again. A spell gone wrong in No Way Home pulled in people from the Raimi and Webb universes, Doctor Strange and America Chavez crossed into Earth-838, and at the end of Thunderbolts* a ship from another dimension arrives. The Avengers, New Avengers and Wakandans named in Doomsday's official synopsis are from here."
     ],
     storySpoils: "thunderbolts",
+    afterDoomsday: "In Avengers: Doomsday, Earth-616 is one of the last two universes left. It collides with Earth-828 in the final incursion, and Doom builds his new world from what is left of both.",
     source: { kind: "onscreen", ref: "Doctor Strange in the Multiverse of Madness (2022)" },
   },
   {
@@ -28,6 +29,7 @@ export const earths: Earth[] = [
       "When the Silver Surfer announced that Galactus would devour the planet, Galactus offered to spare it in exchange for Sue and Reed's newborn son, Franklin. The family refused, and after a costly fight Galactus was driven away. In the mid-credits scene, a cloaked figure holding a metal mask sits with young Franklin."
     ],
     storySpoils: "the-fantastic-four-first-steps",
+    afterDoomsday: "In Avengers: Doomsday, Doom’s home universe is one of the last two left. It collides with Earth-616 in the final incursion, and Doom builds his new world from what is left of both.",
     source: { kind: "onscreen", ref: "The Fantastic Four: First Steps (2025)" },
   },
   {
@@ -56,6 +58,7 @@ export const earths: Earth[] = [
       "In Deadpool & Wolverine, the TVA's Mr. Paradox planned to speed up this universe's end. Deadpool recruited a Wolverine from another universe, and together they stopped Paradox and saved it. That Wolverine stayed, as part of Deadpool's life here."
     ],
     storySpoils: "deadpool-and-wolverine",
+    afterDoomsday: "In Avengers: Doomsday, the X-Men’s universe is destroyed: Doom turns its own cannon on it.",
     source: { kind: "onscreen", ref: "Deadpool & Wolverine (2024)" },
   },
   {
@@ -98,6 +101,7 @@ export const earths: Earth[] = [
       "When the TVA's Temporal Loom could not hold all those branches, Loki took the throne at the end of time and held them together himself, as a living tree of timelines. In Deadpool & Wolverine, the TVA picks up Wade Wilson."
     ],
     storySpoils: "loki",
+    afterDoomsday: "In Avengers: Doomsday, Doom has destroyed the TVA, and Loki is found dead at the end of time.",
     source: { kind: "onscreen", ref: "Loki (2021–2023)" },
   },
 ];

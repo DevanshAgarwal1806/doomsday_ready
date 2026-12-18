@@ -11,6 +11,7 @@ import { SpoilerText } from "@/components/SpoilerText";
 import { DISNEY_PAGE } from "@/data/facts";
 import { LongRead } from "@/components/LongRead";
 import { wikiCharacter } from "@/lib/wiki";
+import { fates, DD, WIKI_REF } from "@/data/doomsday";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,8 +31,11 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
   const e = earthBy[c.earth];
   const photo = c.slug === "doctor-doom" ? img("/5lqTP2YmjHA7O7TxDrkxo3eUKxo.jpg", "w780") : img(profileFor(c.actor), "h632");
   const last = c.appearances[c.appearances.length - 1];
+  // Backstories and biographies cover the story up to Doomsday: shield them by the last title before it.
+  const before = c.appearances.filter((s) => s !== DD).at(-1) ?? last;
+  const fate = fates[c.slug];
   const wiki = wikiCharacter(c.slug);
-  const back = img(tmdb(last)?.backdrop, "w1280");
+  const back = img(tmdb(before)?.backdrop, "w1280");
 
   return (
     <article>
@@ -65,9 +69,16 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
       <div className="mx-auto grid max-w-[1320px] gap-10 px-6 lg:grid-cols-[1fr_380px]">
         <section className="glass-strong rounded-3xl p-8" aria-labelledby="bs-h">
           <h2 id="bs-h" className="mono text-[12px] tracking-[0.2em] text-doom-bright">BACKSTORY (ON SCREEN)</h2>
-          <SpoilerText slug={last} className="serif mt-5 flex flex-col gap-4 text-[18px] leading-relaxed text-ink/90">
+          <SpoilerText slug={before} className="serif mt-5 flex flex-col gap-4 text-[18px] leading-relaxed text-ink/90">
             {c.backstory.map((p, i) => <p key={i}>{p}</p>)}
           </SpoilerText>
+          {fate && (
+            <div className="mt-8 rounded-2xl border border-alarm/25 bg-alarm/[.06] p-5">
+              <h3 className="mono text-[11px] tracking-[0.2em] text-alarm">IN AVENGERS: DOOMSDAY</h3>
+              <SpoilerText slug={DD} as="p" className="serif mt-3 text-[17px] leading-relaxed text-ink/90">{fate}</SpoilerText>
+              <p className="mt-3 text-[11px] text-muted">{WIKI_REF}. <Link href="/doomsday" className="underline underline-offset-2 hover:text-ink">The spoiler file →</Link></p>
+            </div>
+          )}
           <div className="mt-6 border-t border-line pt-5">
             <h3 className="mono text-[11px] tracking-wider text-muted">ABILITIES</h3>
             <p className="mt-2">{c.powers}</p>
@@ -78,7 +89,7 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
               <h2 className="mono text-[12px] tracking-[0.2em] text-doom-bright">FULL BIOGRAPHY</h2>
               <p className="mt-2 text-[14px] text-muted">Everything {c.alias ?? c.name} has done on screen, film by film. Major spoilers.</p>
               <div className="mt-6">
-                <LongRead blocks={wiki.sections.map((s) => ({ heading: s.heading, paragraphs: s.paragraphs }))} slug={last} label="Read the full biography" sources={[wiki.source]} what="Biography" />
+                <LongRead blocks={wiki.sections.map((s) => ({ heading: s.heading, paragraphs: s.paragraphs }))} slug={before} label="Read the full biography" sources={[wiki.source]} what="Biography" />
               </div>
             </div>
           )}

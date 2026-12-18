@@ -149,6 +149,13 @@ export function MultiverseMap() {
             {e.story.map((p, i) => <p key={i}>{p}</p>)}
           </SpoilerText>
         )}
+        {e.afterDoomsday && (
+          <div className="mt-5 rounded-2xl border border-alarm/25 bg-alarm/[.06] p-4">
+            <p className="mono text-[11px] tracking-[0.2em] text-alarm">AFTER DOOMSDAY</p>
+            <SpoilerText slug="avengers-doomsday" as="p" className="serif mt-2 text-[15px] leading-relaxed text-ink/85">{e.afterDoomsday}</SpoilerText>
+            <p className="mt-2 text-[11px] text-muted">Per Wikipedia’s plot summary (CC BY-SA). <Link href="/doomsday" className="underline underline-offset-2 hover:text-ink">The spoiler file →</Link></p>
+          </div>
+        )}
         <h3 className="mono mt-7 text-[11px] tracking-wider text-muted">TITLES ({its.length})</h3>
         <ul className="mt-3 flex flex-wrap gap-2">
           {its.map((t) => (

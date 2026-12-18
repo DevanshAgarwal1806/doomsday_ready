@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const top: [string, number][] = [
-    ["", 1], ["/new-here", 0.9], ["/watch", 0.9], ["/multiverse", 0.8], ["/characters", 0.8], ["/doom", 0.8],
+    ["", 1], ["/doomsday", 0.9], ["/new-here", 0.9], ["/watch", 0.9], ["/multiverse", 0.8], ["/characters", 0.8], ["/doom", 0.8],
     ["/timeline", 0.7], ["/library", 0.8], ["/post-credits", 0.7], ["/trailers", 0.6], ["/release", 0.7], ["/about", 0.3],
   ];
   return [

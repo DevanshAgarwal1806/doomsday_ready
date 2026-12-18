@@ -32,7 +32,7 @@ export function StartHere() {
   return (
     <section className="horizon pt-40 pb-24" aria-labelledby="start-h">
       <div className="mx-auto max-w-[1320px] px-6">
-        <p className="mono text-center text-[12px] tracking-[0.25em] text-doom-bright">BEFORE DECEMBER 18</p>
+        <p className="mono text-center text-[12px] tracking-[0.25em] text-doom-bright">BEFORE YOU SEE IT</p>
         <h2 id="start-h" className="display mt-3 text-center text-6xl md:text-8xl">How ready are you?</h2>
         <p className="mx-auto mt-4 max-w-[52ch] text-center text-muted">
           Pick a watch list and tick titles off as you go. Your progress stays on this device, and it lifts the spoiler blur on what you&apos;ve seen.
@@ -154,12 +154,12 @@ export function TheFacts() {
         </div>
         <div className="glass relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-3xl p-10 text-center">
           <div className="portal pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25" aria-hidden="true" />
-          <p className="mono text-[12px] tracking-[0.25em] text-muted">ONLY IN THEATERS</p>
+          <p className="mono text-[12px] tracking-[0.25em] text-muted">ONLY IN THEATERS · OUT NOW</p>
           <p className="display text-7xl md:text-8xl">12.18.26</p>
           <Countdown />
           <div className="flex flex-wrap justify-center gap-3">
             <a href={ticketsUrl} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center rounded-full bg-doom px-6 font-semibold text-[#04110a] hover:bg-doom-bright">Get tickets ↗</a>
-            <Link href="/trailers" className="glass inline-flex h-12 items-center rounded-full px-6 hover:text-doom-bright">Watch the trailers</Link>
+            <Link href="/doomsday" className="glass inline-flex h-12 items-center rounded-full px-6 hover:text-doom-bright">Seen it? Spoilers →</Link>
           </div>
         </div>
       </div>

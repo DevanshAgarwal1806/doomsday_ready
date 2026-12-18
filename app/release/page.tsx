@@ -9,15 +9,17 @@ import { img } from "@/lib/tmdb";
 export const metadata: Metadata = {
   alternates: { canonical: "/release" },
   title: "Release info",
-  description: "Avengers: Doomsday release date, rating, directors, writers and the official cast, from Disney's official page.",
+  description: "Avengers: Doomsday is out now: release date, rating, runtime, directors, the official cast, and whether there's a post-credits scene.",
 };
 
 const faq = [
-  { q: "When does Avengers: Doomsday come out?", a: "December 18, 2026, exclusively in theaters.", src: DISNEY_PAGE },
+  { q: "When did Avengers: Doomsday come out?", a: "December 18, 2026, exclusively in theaters. It's out now.", src: DISNEY_PAGE },
+  { q: "Is there a post-credits scene?", a: "One, after the full credits, and Disney says it only plays at Infinity Vision screenings. The film's last scene comes before the credits, so everyone sees that. Details in our spoiler file.", src: { kind: "official" as const, ref: "Disney, via IGN (Dec 15, 2026), as reported by ComicBook.com", url: "https://comicbook.com/movies/news/disney-confirms-doomsday-post-credits-scene-is-exclusive-to-infinity-vision-screenings/" } },
   { q: "Will it be on Disney+ at launch?", a: "No. Disney says it releases exclusively in theaters.", src: DISNEY_PAGE },
   { q: "What is it rated?", a: "PG-13.", src: DISNEY_PAGE },
   { q: "Who directed it?", a: "Anthony Russo and Joe Russo, who also directed Captain America: The Winter Soldier, Civil War, Infinity War and Endgame.", src: DISNEY_PAGE },
-  { q: "How long is it?", a: "Disney hasn't listed an official runtime on its page yet, so we haven't added one.", src: DISNEY_PAGE },
+  { q: "How long is it?", a: "TMDB lists 2 hours 32 minutes. Disney's own page doesn't list a runtime.", src: DISNEY_PAGE },
+  { q: "What comes next?", a: "Avengers: Secret Wars, on December 17, 2027.", src: { kind: "official" as const, ref: "Disney release slate, as reported by Variety", url: "https://au.variety.com/2025/film/news/avengers-delayed-doomsday-secret-wars-december-22910/" } },
   { q: "What do I need to watch first?", a: "Disney+'s own list has 15 titles. Our watch lists start there and go deeper.", src: { kind: "official" as const, ref: "Disney+ “Countdown to Avengers: Doomsday”" } },
 ];
 

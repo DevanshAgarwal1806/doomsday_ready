@@ -15,7 +15,7 @@ export default function LibraryPage() {
       <PageHead
         kicker="THE ARCHIVE"
         title="Library"
-        lead={`All ${titles.length} films, series and specials, from X-Men (2000) to VisionQuest. Open any title for its plot, characters and post-credit scenes.`}
+        lead={`All ${titles.length} films, series and specials, from X-Men (2000) to Avengers: Doomsday. Open any title for its plot, characters and post-credit scenes.`}
       />
       <Library />
     </>

@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: { default: "Doomsday Dossier — an unofficial guide to Avengers: Doomsday", template: "%s · Doomsday Dossier" },
   description:
-    "Get ready for Avengers: Doomsday (Dec 18, 2026): every Marvel film and series, watch lists you can tick off, Doom's trail, the multiverse, post-credit scenes. Official facts only.",
+    "Avengers: Doomsday is out now. Catch up on every Marvel film and series, tick off watch lists, follow Doom's trail, then read the ending, deaths and post-credits scenes explained. Spoilers stay covered until you ask.",
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
   verification: { google: "JFFvX6ColcDgLfxPXZSwyGV4kyIH-IH4m58vZSDWJLw" },
-  keywords: ["Avengers: Doomsday", "Doctor Doom", "MCU watch order", "Marvel multiverse", "post-credit scenes", "Earth-616", "Earth-828"],
+  keywords: ["Avengers: Doomsday", "Avengers: Doomsday post-credits scene", "Avengers: Doomsday ending explained", "Doctor Doom", "MCU watch order", "Marvel multiverse", "post-credit scenes", "Earth-616", "Earth-828"],
 };
 
 export const viewport: Viewport = { themeColor: "#050b08" };

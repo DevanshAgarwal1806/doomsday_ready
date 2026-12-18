@@ -68,7 +68,7 @@ export default async function TitlePage({ params }: PageProps<"/library/[slug]">
               <Link href="/multiverse" className="mono rounded-full border px-2.5 py-0.5 text-[12px]" style={{ borderColor: e.color.atmosphere, color: e.color.atmosphere }}>{e.code}</Link>
               <span>{franchiseLabel[t.franchise]}{t.phase ? ` · Phase ${t.phase}` : ""}</span>
               {isOfficial && <Stamp kind="official" tilt={0} className="!text-[10px]" />}
-              {t.relevance === 3 && <span className="mono rounded bg-doom/20 px-2 py-0.5 text-[11px] text-doom-bright">ESSENTIAL FOR DOOMSDAY</span>}
+              {t.relevance === 3 && slug !== "avengers-doomsday" && <span className="mono rounded bg-doom/20 px-2 py-0.5 text-[11px] text-doom-bright">ESSENTIAL FOR DOOMSDAY</span>}
             </div>
             <h1 className="display mt-3 text-6xl md:text-8xl text-balance">{t.title}</h1>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-muted">
@@ -121,6 +121,16 @@ export default async function TitlePage({ params }: PageProps<"/library/[slug]">
                 )}
               </div>
             </section>
+          )}
+
+          {slug === "avengers-doomsday" && (
+            <Link href="/doomsday" className="glass-strong group flex items-center justify-between gap-4 rounded-3xl border border-alarm/25 p-7">
+              <span>
+                <span className="mono block text-[12px] tracking-[0.2em] text-alarm">THE SPOILER FILE</span>
+                <span className="display mt-1 block text-3xl">Who dies, the worlds lost and every credits scene</span>
+              </span>
+              <span className="text-2xl text-muted transition group-hover:translate-x-1 group-hover:text-doom-bright" aria-hidden="true">→</span>
+            </Link>
           )}
 
           {why && (

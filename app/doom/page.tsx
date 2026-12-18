@@ -5,11 +5,12 @@ import { doomCases, doomPrimer } from "@/data/doom";
 import { img } from "@/lib/tmdb";
 import { SourceLine } from "@/components/Stamp";
 import { SpoilerText } from "@/components/SpoilerText";
+import { collection as ddCollection } from "@/data/doomsday";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/doom" },
   title: "Doom's Trail",
-  description: "Every Doctor Doom appearance before Avengers: Doomsday: First Steps, Endgame Encore, VisionQuest, the Brand New Day re-release. On-screen only.",
+  description: "Every Doctor Doom appearance: First Steps, Endgame Encore, VisionQuest, the Brand New Day re-release, and what he does in Avengers: Doomsday. On-screen only.",
 };
 
 /** People Doom is SHOWN going after on screen, or named on screen as taken. */
@@ -34,20 +35,20 @@ export default function DoomPage() {
           <p className="mono text-[12px] tracking-[0.25em] text-alarm">CASE FILE · SUBJECT: VICTOR VON DOOM</p>
           <h1 className="display mt-3 text-7xl md:text-[10rem]">Doom&apos;s Trail</h1>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
-            Every time Doom has appeared on screen before Doomsday, in order, and nothing that isn&apos;t shown. {doomCases.length} case files so far, from a crib on Earth-828 to the Sanctum Sanctorum.
+            Every time Doom has appeared on screen, in order, and nothing that isn&apos;t shown. {doomCases.length} case files, from a crib on Earth-828 to the throne of a new world. The last one is a Doomsday spoiler.
           </p>
           <div className="mt-8 grid max-w-[720px] grid-cols-3 gap-3">
             <div className="glass rounded-2xl p-4"><div className="display text-4xl">{doomCases.length}</div><div className="text-[12px] text-muted">case files</div></div>
-            <div className="glass rounded-2xl p-4"><div className="display text-4xl">4</div><div className="text-[12px] text-muted">releases with Doom</div></div>
+            <div className="glass rounded-2xl p-4"><div className="display text-4xl">5</div><div className="text-[12px] text-muted">releases with Doom</div></div>
             <div className="glass rounded-2xl p-4"><div className="display text-4xl text-alarm">0</div><div className="text-[12px] text-muted">fan theories</div></div>
           </div>
         </div>
       </header>
 
       <section className="mx-auto max-w-[1320px] px-6" aria-labelledby="collection-h">
-        <h2 id="collection-h" className="display text-5xl">Doom&apos;s targets so far</h2>
+        <h2 id="collection-h" className="display text-5xl">Doom&apos;s targets</h2>
         <p className="mt-2 max-w-[60ch] text-muted">Only people Doom is shown going after, or who are named on screen as taken.</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {collection.map((c) => (
             <li key={c.name} className="glass-strong relative flex flex-col overflow-hidden rounded-2xl p-5">
               <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0_18px,rgb(127_240_170/.05)_18px_20px)]" aria-hidden="true" />
@@ -59,6 +60,14 @@ export default function DoomPage() {
               </div>
             </li>
           ))}
+          <li className="relative flex flex-col overflow-hidden rounded-2xl border border-alarm/30 bg-alarm/[.06] p-5">
+            <div className="mono text-[11px] text-alarm">AVENGERS: DOOMSDAY</div>
+            <div className="display mt-1 text-2xl leading-tight">The full collection</div>
+            <SpoilerText slug="avengers-doomsday" as="p" className="mt-3 text-[14px] text-ink/80">
+              Held in magical stasis for his new world: {ddCollection.join(", ")}. (Per Wikipedia’s cast section.)
+            </SpoilerText>
+            <Link href="/doomsday" className="mt-auto inline-block pt-4 text-[12px] text-muted hover:text-ink">The spoiler file →</Link>
+          </li>
         </ul>
       </section>
 

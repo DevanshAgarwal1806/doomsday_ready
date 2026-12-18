@@ -68,11 +68,11 @@ export function Nav() {
           </Link>
 
           <div className="ml-4 hidden flex-1 items-center gap-0.5 2xl:flex">
-            {links.map((l) => (
+            {links.filter((l) => !l.drawerOnly).map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${l.accent ? `border border-doom/40 text-doom-bright ${isActive(l.href) ? "bg-doom/15" : "hover:border-doom/70 hover:bg-doom/10"}` : isActive(l.href) ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:bg-white/5 hover:text-ink"}`}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14px] transition ${l.accent ? `border border-doom/40 text-doom-bright ${isActive(l.href) ? "bg-doom/15" : "hover:border-doom/70 hover:bg-doom/10"}` : l.spoiler ? `ml-1 border border-alarm/40 text-[#ff8a8d] ${isActive(l.href) ? "bg-alarm/15" : "hover:border-alarm/70 hover:bg-alarm/10"}` : isActive(l.href) ? "bg-white/10 text-doom-bright" : "text-ink/75 hover:bg-white/5 hover:text-ink"}`}
               >
                 {l.label}
               </Link>
@@ -158,7 +158,7 @@ export function Nav() {
                       <span className={`mono w-6 shrink-0 text-[11px] ${active ? "text-doom-bright" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className={`display text-[28px] leading-none ${active ? "text-doom-bright" : "text-ink"}`}>{l.label}</span>
-                        <span className="mt-1 flex items-center gap-2 truncate text-[13px] text-muted">{l.accent && <span className="mono shrink-0 rounded border border-doom/40 px-1.5 text-[10px] tracking-widest text-doom-bright">START HERE</span>}{l.sub}</span>
+                        <span className="mt-1 flex items-center gap-2 truncate text-[13px] text-muted">{l.accent && <span className="mono shrink-0 rounded border border-doom/40 px-1.5 text-[10px] tracking-widest text-doom-bright">START HERE</span>}{l.spoiler && <span className="mono shrink-0 rounded border border-alarm/50 px-1.5 text-[10px] tracking-widest text-[#ff8a8d]">SPOILERS</span>}{l.sub}</span>
                       </span>
                       <span className={`shrink-0 text-lg transition-transform group-hover:translate-x-1 ${active ? "text-doom-bright" : "text-muted"}`} aria-hidden="true">→</span>
                     </Link>
@@ -189,7 +189,7 @@ export function Nav() {
             </button>
             <div className="mt-1 flex items-end justify-between gap-4">
               <div>
-                <p className="mono text-[10px] tracking-[0.25em] text-muted">IN THEATERS</p>
+                <p className="mono text-[10px] tracking-[0.25em] text-muted">IN THEATERS SINCE</p>
                 <p className="display mt-1 whitespace-nowrap text-xl">Dec 18, 2026</p>
               </div>
               <div className="origin-bottom-right scale-[.8]"><Countdown size="sm" /></div>

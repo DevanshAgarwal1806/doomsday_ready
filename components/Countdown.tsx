@@ -20,7 +20,13 @@ export function Countdown({ size = "lg" }: { size?: "lg" | "sm" }) {
   }, []);
 
   if (left !== null && left <= 0) {
-    return <div className="display text-4xl text-doom-bright">Now in theaters</div>;
+    const day = Math.floor(-left / 86400000) + 1;
+    return (
+      <div className="flex flex-col items-start gap-1 md:items-center" role="status">
+        <span className={`display leading-none text-doom-bright ${size === "lg" ? "text-5xl md:text-6xl" : "text-3xl"}`}>Now in theaters</span>
+        <span className="mono text-[11px] tracking-[0.2em] text-muted">DAY {day} OF RELEASE</span>
+      </div>
+    );
   }
   const t = left === null ? null : split(left);
   const cells: [string, number | undefined][] = [["days", t?.d], ["hrs", t?.h], ["min", t?.m], ["sec", t?.s]];

@@ -67,6 +67,12 @@ export const postCredits: PostCredit[] = [
   s("captain-america-brave-new-world", "mid", "Sam visits Samuel Sterns in prison. Sterns warns him that there are other Earths out there.", undefined),
   s("thunderbolts", "post", "Fourteen months later, the New Avengers argue in their tower. An alert shows a spacecraft entering Earth's atmosphere from another dimension, bearing the emblem of the Fantastic Four.", undefined),
   s("the-fantastic-four-first-steps", "mid", "Four years later, Sue Storm reads to Franklin. When she turns back, a cloaked figure in green is sitting with him, holding a metal mask.", undefined),
+  {
+    title: "avengers-doomsday",
+    type: "post",
+    shown: "Infinity Vision screenings only. Back on Doom’s new world, a large red creature turns out to be a dinosaur, ridden by a Red Hulk. (Recaps differ on how many there are.)",
+    source: { kind: "onscreen", ref: "Avengers: Doomsday (2026), post-credits scene, as described by Kotaku, Looper, Inverse and 9to5Marvel" },
+  },
   s("x-men-the-last-stand", "post", "Moira MacTaggert checks on a comatose patient. Charles Xavier's voice comes from him.", undefined),
   s("x-men-days-of-future-past", "post", "In ancient Egypt, a crowd chants for a figure who raises pyramids with his power: Apocalypse.", "x-men-apocalypse"),
   s("x-men-apocalypse", "post", "Men in suits collect a vial of Weapon X's blood. The case is marked Essex Corp.", undefined),

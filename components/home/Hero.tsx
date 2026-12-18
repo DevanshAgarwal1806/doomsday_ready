@@ -203,7 +203,7 @@ export function Hero() {
               <p className="serif text-[15px] md:text-base leading-snug text-ink/90">&ldquo;{synopsis.excerpt}&rdquo;</p>
             </div>
             <div className="flex flex-col items-start gap-1 md:items-center">
-              <span className="text-[13px] text-muted">In theaters December 18, 2026</span>
+              <span className="text-[13px] text-muted">Released December 18, 2026</span>
               <Countdown />
             </div>
             <div className="flex w-full flex-col gap-3 md:w-[360px] md:shrink-0">
@@ -211,8 +211,8 @@ export function Hero() {
                 <Link href="/watch" className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-doom px-5 font-semibold text-[#04110a] shadow-[0_0_30px_-6px_rgb(79_191_126/.7)] transition hover:bg-doom-bright">
                   Get Doomsday-ready
                 </Link>
-                <Link href="/doom" className="glass inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-5 font-medium transition hover:text-doom-bright">
-                  Doom&apos;s Trail
+                <Link href="/doomsday" className="glass inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-5 font-medium transition hover:text-doom-bright">
+                  Seen it? Spoilers
                 </Link>
               </div>
               <Link href="/new-here" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 transition hover:border-doom/50 hover:bg-black/40">
