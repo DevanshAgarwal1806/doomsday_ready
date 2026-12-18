@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Gate } from "@/components/doomsday/Gate";
-import { Collapse } from "@/components/doomsday/Collapse";
+import { Collapse, type LostWorld } from "@/components/doomsday/Collapse";
 import { RollCall, type FateCard } from "@/components/doomsday/RollCall";
 import { Theories } from "@/components/doomsday/Theories";
 import { WatchToggle } from "@/components/library/WatchToggle";
@@ -50,10 +50,13 @@ function SectionHead({ id, kicker, title, lead, tone = "alarm" }: { id: string; 
   );
 }
 
+/** Labels for the five ending beats in data/doomsday.ts `outcome`, in order. */
+const beats = ["The truth", "The throne", "The Four", "Steve", "The last scene"];
+
 const jumps = [
   ["#credits-answer", "Post-credits?"],
   ["#end-h", "How it ends"],
-  ["#collapse-h", "The collapse"],
+  ["#collapse-h", "Worlds lost"],
   ["#roll-h", "Roll call"],
   ["#theories-h", "Theory board"],
   ["#scenes-h", "Credits scenes"],
@@ -66,8 +69,36 @@ export default function DoomsdayPage() {
   // Official art: Doom over the battlefield.
   const back = img("/vEfc6KRianTgAw66NXxNtHX0zap.jpg", "w1280");
   const fates: FateCard[] = rollcall.map((f) => ({ ...f, photo: img(f.slug === "doctor-doom" ? "/5lqTP2YmjHA7O7TxDrkxo3eUKxo.jpg" : profileFor(f.actor), "w342") }));
-  const dead = rollcall.filter((f) => f.status === "dead").length;
-  const captured = rollcall.filter((f) => f.status === "captured").length;
+  const throne = img("/4NxnrRmI7goXMsRASwSegf50MC8.jpg", "w1280");
+  const face = (name: string, actor: string, dead?: boolean) => ({ name, photo: img(profileFor(actor), "w185"), dead });
+  // Story details per Wikipedia's plot (Mystique's death per TIME, as on the roll call).
+  const worlds: LostWorld[] = [
+    {
+      name: "Peter Parker’s world", planets: ["raimi"], cause: "An antimatter bomb", by: "Erik Lehnsherr", stamp: "Lost",
+      text: "A universe protected by a version of Peter Parker, played by Tobey Maguire. Peace talks with the X-Men’s world fail, war breaks out, and Erik sets off the bomb.",
+      residents: [face("Peter Parker", "Tobey Maguire", true)],
+    },
+    {
+      name: "The TVA", planets: ["tva"], cause: "Torn apart", by: "Doom", stamp: "Lost",
+      text: "At the end of time, Thor and Steve find the TVA in ruins and Loki dead. Doom ripped out his World Heart, and that is what set the collapse in motion.",
+      residents: [face("Loki", "Tom Hiddleston", true)],
+    },
+    {
+      name: "Earth-10005", planets: ["10005"], cause: "Its own cannon", by: "Doom", stamp: "Lost",
+      text: "The X-Men’s universe. Doom seizes the heroes’ cannons and turns the X-Men’s own on their world. Scott Summers dies buying the others time to get out.",
+      residents: [face("Scott Summers", "James Marsden", true), face("Hank McCoy", "Kelsey Grammer", true), face("Kurt Wagner", "Alan Cumming", true), face("Mystique", "Rebecca Romijn", true), face("Charles Xavier", "Patrick Stewart"), face("Erik Lehnsherr", "Ian McKellen")],
+    },
+    {
+      name: "Earth-616 & Earth-828", planets: ["616", "828"], cause: "The final incursion", by: "Doom’s ritual", stamp: "Collided",
+      text: "The last two worlds collide. Xavier, Bob, Erik, Shang-Chi and Namor try to hold them apart until a witch cuts Xavier’s link to Bob. Doom sacrifices James Rogers to finish his ritual.",
+      residents: [face("Thor", "Chris Hemsworth", true), face("Steve Rogers", "Chris Evans"), face("James Rogers", "Wesley Holloway", true), face("Sam Wilson", "Anthony Mackie"), face("Reed Richards", "Pedro Pascal"), face("Sue Storm", "Vanessa Kirby")],
+    },
+    {
+      name: "Doom’s world", planets: ["828"], cause: "Doom, from what was left", by: "God Emperor Doom", stamp: "Claimed", born: true,
+      text: "One world, built from the wreckage of 616 and 828. The Fantastic Four, altered, serve at his side. Steve is his prisoner. The heroes he kept are in his collection.",
+      residents: [face("Reed Richards", "Pedro Pascal"), face("Sue Storm", "Vanessa Kirby"), face("Johnny Storm", "Joseph Quinn"), face("Ben Grimm", "Ebon Moss-Bachrach")],
+    },
+  ];
 
   return (
     <>
@@ -135,31 +166,34 @@ export default function DoomsdayPage() {
         {/* ── Spoilers ── */}
         <Gate slug={DD}>
           <div className="flex flex-col gap-24">
-            {/* The verdict */}
+            {/* The ending */}
             <section aria-labelledby="end-h" className="scroll-mt-28">
-              <div className="relative overflow-hidden rounded-[2rem] border border-alarm/25 bg-[radial-gradient(80%_120%_at_85%_0%,rgb(229_72_77/.18),transparent_60%),#0a120e] p-7 md:p-12">
-                <p className="mono text-[12px] tracking-[0.25em] text-alarm">SPOILERS · THE ENDING</p>
-                <h2 id="end-h" className="display mt-2 text-6xl md:text-[8rem] md:leading-[0.85]">Doom wins.</h2>
-                <div className="mt-6 grid max-w-[560px] grid-cols-3 gap-3">
-                  <div className="rounded-2xl border border-white/10 bg-black/30 p-4"><div className="display text-4xl text-alarm">{dead}</div><div className="text-[12px] text-muted">dead</div></div>
-                  <div className="rounded-2xl border border-white/10 bg-black/30 p-4"><div className="display text-4xl text-[#e9b44c]">{captured}</div><div className="text-[12px] text-muted">captured</div></div>
-                  <div className="rounded-2xl border border-white/10 bg-black/30 p-4"><div className="display text-4xl text-doom-bright">1</div><div className="text-[12px] text-muted">new world</div></div>
+              <div className="relative -mx-6 overflow-hidden md:mx-0 md:rounded-[2rem]">
+                {throne && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={throne} alt="Doom alone on his throne (official still)" loading="lazy" className="h-[78vh] max-h-[760px] min-h-[480px] w-full object-cover object-[50%_45%]" />
+                )}
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,var(--ground)_4%,rgb(5_11_8/.55)_42%,transparent_70%)]" />
+                <div className="absolute inset-x-0 bottom-0 px-6 pb-8 md:px-12 md:pb-12">
+                  <p className="mono text-[12px] tracking-[0.25em] text-alarm">SPOILERS · THE ENDING</p>
+                  <h2 id="end-h" className="display mt-2 text-[5.5rem] leading-[0.8] md:text-[11rem]">Doom wins.</h2>
+                  <p className="serif mt-4 max-w-[44ch] text-lg leading-snug text-ink/85 md:text-2xl">He caused the collapse, and he’s the only one left standing: God Emperor of the one world that remains.</p>
                 </div>
-                <ol className="mt-8 grid gap-4 md:grid-cols-2">
-                  {outcome.map((x, i) => (
-                    <li key={i} className="flex gap-4 rounded-2xl border border-white/[.07] bg-black/25 p-5">
-                      <span className="display w-10 shrink-0 text-3xl leading-none text-alarm">{String(i + 1).padStart(2, "0")}</span>
-                      <p className="serif text-[17px] leading-relaxed text-ink/90">{x}</p>
-                    </li>
-                  ))}
-                </ol>
-                <div className="mt-2"><Wiki /></div>
               </div>
+              <ol className="mt-4 md:mt-8">
+                {outcome.map((x, i) => (
+                  <li key={i} className="grid gap-2 border-b border-white/10 py-6 md:grid-cols-[220px_1fr] md:gap-10 md:py-7">
+                    <span className="mono pt-1 text-[11px] tracking-[0.2em] text-alarm">{beats[i]?.toUpperCase()}</span>
+                    <p className="serif max-w-[64ch] text-[18px] leading-relaxed text-ink/90 md:text-[20px]">{i === 0 ? x.replace(/^Doom wins\. /, "") : x}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-3"><Wiki /></div>
             </section>
 
             <section aria-labelledby="collapse-h" className="scroll-mt-28">
-              <SectionHead id="collapse-h" kicker="PLAY IT BACK" title="The collapse" lead="Every world the film destroys, in order. Press play, or step through it." />
-              <Collapse />
+              <SectionHead id="collapse-h" kicker="IN THE ORDER THEY FALL" title="Worlds lost" lead="Every world the film destroys, and the one it leaves behind." />
+              <Collapse worlds={worlds} />
               <div className="mt-2"><Wiki /></div>
             </section>
 

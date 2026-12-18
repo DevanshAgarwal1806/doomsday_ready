@@ -304,11 +304,27 @@ html.lenis, html.lenis body { height: auto; }
 .flip-inner.is-flipped { transform: rotateY(180deg); }
 .flip-face { position: absolute; inset: 0; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
-.collapse-burst { background: radial-gradient(circle, rgb(255 120 100 / .9), rgb(229 72 77 / .5) 35%, transparent 70%); animation: collapse-burst 1.1s ease-out forwards; }
-@keyframes collapse-burst { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+/* Worlds lost: each entry cracks, darkens, is struck off and stamped as it scrolls in */
+.world-row .planet { transition: filter 1.4s ease .2s, transform 1.4s ease .2s; }
+.world-row.is-lost:not(.is-born) .planet { filter: grayscale(1) brightness(.38); transform: scale(.95); }
+.cracks { clip-path: circle(50%); pointer-events: none; }
+.cracks path { fill: none; stroke: #ff7a59; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; filter: drop-shadow(0 0 2px #ff4d2e); transition: stroke-dashoffset 1s cubic-bezier(.6,0,.3,1); }
+.is-lost .cracks path { stroke-dashoffset: 0; }
+.is-lost .cracks path:nth-child(n+5) { transition-delay: .35s; }
+.world-name { transition: color .6s ease 1s; }
+.world-row.is-lost:not(.is-born) .world-name { color: rgb(236 240 237 / .42); }
+.world-strike { position: absolute; left: -2%; top: 50%; height: .085em; width: 0; background: #e5484d; transform: rotate(-1.5deg); transform-origin: left; transition: width .75s cubic-bezier(.7,0,.2,1) .85s; }
+.is-lost .world-strike { width: 104%; }
+.world-stamp { opacity: 0; }
+.is-lost .world-stamp { animation: stamp-in .45s cubic-bezier(.2,1.6,.4,1) 1.5s both; }
+.is-born .world-orb { opacity: 0; transform: scale(.7); transition: opacity 1.4s ease, transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.is-born.is-lost .world-orb { opacity: 1; transform: none; }
+.is-born.is-lost .world-stamp { animation-delay: .9s; }
 .theory-card { animation: theory-in .55s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes theory-in { from { opacity: 0; transform: translateY(18px); } }
 @media (prefers-reduced-motion: reduce) {
   .flip-inner { transition: none; }
-  .collapse-burst, .theory-card { animation: none; }
+  .theory-card { animation: none; }
+  .world-row *, .world-row .planet { transition: none !important; }
+  .is-lost .world-stamp { animation: none; opacity: 1; transform: rotate(-8deg); }
 }
