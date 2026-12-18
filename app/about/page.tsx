@@ -7,7 +7,7 @@ import { lists } from "@/data/watchlists";
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "Sources & about",
-  description: "How this guide is sourced: on-screen events, official Marvel and Disney text, and named quotes. No fan theories.",
+  description: "How this guide is sourced: on-screen events, official Marvel and Disney text, and named quotes. Fan theories appear only on the Doomsday spoiler page, always labelled.",
 };
 
 const sources = [
@@ -34,11 +34,13 @@ export default function AboutPage() {
             <li className="flex gap-4"><Stamp kind="official" /><p className="text-ink/85">Published by Marvel Studios or Disney: the official movie page, Disney+, press releases, official videos.</p></li>
             <li className="flex gap-4"><Stamp kind="quote" /><p className="text-ink/85">On-record words from named cast or crew, linked to the original. We only add one once we&apos;ve found the original source.</p></li>
             <li className="flex gap-4"><Stamp kind="recap" /><p className="text-ink/85">Only for five 2026 titles whose full plots Marvel hasn&apos;t published (Brand New Day, VisionQuest, Wonder Man, Daredevil: Born Again S2, The Punisher: One Last Kill). We keep only plot points that at least two published recaps describe the same way, link every recap, and keep it separate from on-screen and official facts.</p></li>
+            <li className="flex gap-4"><span className="stamp h-fit shrink-0" style={{ color: "#e9b44c", borderColor: "#e9b44c" }}>Theory</span><p className="text-ink/85">Only on the Doomsday spoiler file, after release. Theories and readings from fans and the entertainment press, each credited to who put it forward and linked. They are never presented as facts, and never appear anywhere else on the site.</p></li>
             <li className="flex gap-4"><span className="stamp h-fit shrink-0 text-ink/70">Wikipedia</span><p className="text-ink/85">The long-form extras: the full plot under each film, the episode-by-episode guide under each series, and the full biography on some character pages. These come from Wikipedia, credited on each section with a link to the exact revision used, under CC BY-SA 4.0. They are kept apart from the stamped facts above, and the 2026 titles keep their recap block.</p></li>
           </ul>
           <h3 className="display mt-10 text-3xl">What you won&apos;t find here</h3>
           <ul className="mt-3 list-disc pl-5 text-ink/80">
-            <li>Fan theories, leaks, rumors or predictions.</li>
+            <li>Fan theories presented as facts. Theories live only on the spoiler file, stamped and credited.</li>
+            <li>Leaks and rumors.</li>
             <li>Claims about which three universes collide. The official synopsis doesn&apos;t say.</li>
             <li>Runtime or box-office numbers that Disney hasn&apos;t published.</li>
           </ul>

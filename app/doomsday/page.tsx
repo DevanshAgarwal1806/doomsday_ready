@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Gate } from "@/components/doomsday/Gate";
+import { Collapse } from "@/components/doomsday/Collapse";
+import { RollCall, type FateCard } from "@/components/doomsday/RollCall";
+import { Theories } from "@/components/doomsday/Theories";
 import { WatchToggle } from "@/components/library/WatchToggle";
 import { LongRead, WikiCredit } from "@/components/LongRead";
 import { SourceLine } from "@/components/Stamp";
-import { charBy } from "@/data/characters";
 import { postCreditsFor } from "@/data/postCredits";
 import { ticketsUrl } from "@/data/facts";
-import { DD, collection, credits, disneyOnCredits, fallen, outcome, recapSources, secretWars, wikiSource, worldsLost } from "@/data/doomsday";
+import { DD, credits, disneyOnCredits, outcome, recapSources, secretWars, wikiSource } from "@/data/doomsday";
+import { rollcall } from "@/data/rollcall";
+import { spotted, theories } from "@/data/theories";
 import { wikiPlot } from "@/lib/wiki";
 import { profileFor } from "@/lib/people";
 import { img, runtimeLabel } from "@/lib/tmdb";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/doomsday" },
-  title: "Avengers: Doomsday explained: ending, deaths and post-credits scenes",
+  title: "Avengers: Doomsday explained: ending, deaths, post-credits scene and fan theories",
   description:
-    "Is there a post-credits scene in Avengers: Doomsday? Spoiler-free answer first, then the ending, who dies, the worlds lost and every credits scene. Spoilers stay covered until you ask.",
+    "Is there a post-credits scene in Avengers: Doomsday? Spoiler-free answer first, then the ending, who dies, the Tony Stark twist and every big fan theory, from Ant-Man in the Quantum Realm to Thor’s return.",
 };
 
 function Recaps() {
@@ -36,24 +40,34 @@ function Wiki() {
   return <WikiCredit sources={[wikiSource]} what="Story details" />;
 }
 
-function Face({ name, slug }: { name: string; slug?: string }) {
-  const c = slug ? charBy[slug] : undefined;
-  const p = c ? (c.slug === "doctor-doom" ? null : img(profileFor(c.actor), "w185")) : null;
-  return p ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={p} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover grayscale ring-1 ring-white/10" />
-  ) : (
-    <span className="display flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/5 text-2xl text-muted ring-1 ring-white/10" aria-hidden="true">
-      {name.split(" ").map((x) => x[0]).join("").slice(0, 2)}
-    </span>
+function SectionHead({ id, kicker, title, lead, tone = "alarm" }: { id: string; kicker: string; title: string; lead?: string; tone?: "alarm" | "gold" }) {
+  return (
+    <div className="mb-8">
+      <p className={`mono text-[12px] tracking-[0.25em] ${tone === "gold" ? "text-[#e9b44c]" : "text-alarm"}`}>{kicker}</p>
+      <h2 id={id} className="display mt-2 text-5xl md:text-7xl">{title}</h2>
+      {lead && <p className="mt-3 max-w-[62ch] text-[16px] leading-relaxed text-muted">{lead}</p>}
+    </div>
   );
 }
+
+const jumps = [
+  ["#credits-answer", "Post-credits?"],
+  ["#end-h", "How it ends"],
+  ["#collapse-h", "The collapse"],
+  ["#roll-h", "Roll call"],
+  ["#theories-h", "Theory board"],
+  ["#scenes-h", "Credits scenes"],
+  ["#plot-h", "Full plot"],
+] as const;
 
 export default function DoomsdayPage() {
   const wiki = wikiPlot(DD);
   const post = postCreditsFor(DD)[0];
   // Official art: Doom over the battlefield.
   const back = img("/vEfc6KRianTgAw66NXxNtHX0zap.jpg", "w1280");
+  const fates: FateCard[] = rollcall.map((f) => ({ ...f, photo: img(f.slug === "doctor-doom" ? "/5lqTP2YmjHA7O7TxDrkxo3eUKxo.jpg" : profileFor(f.actor), "w342") }));
+  const dead = rollcall.filter((f) => f.status === "dead").length;
+  const captured = rollcall.filter((f) => f.status === "captured").length;
 
   return (
     <>
@@ -67,18 +81,23 @@ export default function DoomsdayPage() {
           <p className="mono text-[12px] tracking-[0.25em] text-alarm">THE SPOILER FILE · NOW IN THEATERS</p>
           <h1 className="display mt-3 max-w-[12ch] text-7xl md:text-9xl">Seen Doomsday?</h1>
           <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ink/80">
-            The spoiler-free answers come first. Below them: how it ends, who dies, the worlds that are lost and every credits scene. That part stays covered until you say so.
+            Then let’s talk about it. How it ends, who’s gone, the Tony Stark twist, and {theories.length} theories about what it all means, from Ant-Man in the Quantum Realm to Thor’s way back. Judge them yourself.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <WatchToggle slug={DD} />
             <span className="max-w-[40ch] text-[13px] text-muted">Marking it watched opens up Doomsday spoilers across the site: character pages, the multiverse map and Doom’s Trail.</span>
           </div>
+          <nav className="mt-8 flex flex-wrap gap-2" aria-label="On this page">
+            {jumps.map(([href, label]) => (
+              <a key={href} href={href} className="rounded-full border border-white/10 bg-black/30 px-3.5 py-1.5 text-[13px] text-ink/80 backdrop-blur transition hover:border-white/30 hover:text-ink">{label}</a>
+            ))}
+          </nav>
         </div>
       </header>
 
       <div className="mx-auto flex max-w-[1320px] flex-col gap-16 px-6">
         {/* ── Spoiler-free ── */}
-        <section className="grid gap-5 lg:grid-cols-[1.4fr_1fr_1fr]" aria-label="Spoiler-free answers">
+        <section id="credits-answer" className="grid scroll-mt-28 gap-5 lg:grid-cols-[1.4fr_1fr_1fr]" aria-label="Spoiler-free answers">
           <div className="glass-strong rounded-3xl p-7 md:p-8">
             <p className="mono text-[11px] tracking-[0.2em] text-doom-bright">NO SPOILERS · IS THERE A POST-CREDITS SCENE?</p>
             <h2 className="display mt-3 text-4xl leading-tight">{credits.verdict}</h2>
@@ -115,101 +134,102 @@ export default function DoomsdayPage() {
 
         {/* ── Spoilers ── */}
         <Gate slug={DD}>
-          <div className="flex flex-col gap-16">
-            <section className="glass-strong rounded-3xl p-7 md:p-10" aria-labelledby="end-h">
-              <p className="mono text-[12px] tracking-[0.2em] text-alarm">SPOILERS</p>
-              <h2 id="end-h" className="display mt-2 text-5xl md:text-6xl">How it ends</h2>
-              <ol className="mt-6 grid gap-4 md:grid-cols-2">
-                {outcome.map((x, i) => (
-                  <li key={i} className="flex gap-4 rounded-2xl border border-white/[.07] bg-black/25 p-5">
-                    <span className="display w-10 shrink-0 text-3xl leading-none text-alarm">{String(i + 1).padStart(2, "0")}</span>
-                    <p className="serif text-[17px] leading-relaxed text-ink/90">{x}</p>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-5"><Wiki /></div>
-            </section>
-
-            <section aria-labelledby="fallen-h">
-              <h2 id="fallen-h" className="display text-5xl">Who dies</h2>
-              <p className="mt-2 max-w-[60ch] text-muted">Only deaths that Wikipedia’s plot summary states. Anything it doesn’t say isn’t listed.</p>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {fallen.map((f) => {
-                  const inner = (
-                    <>
-                      <Face name={f.name} slug={f.slug} />
-                      <span className="min-w-0">
-                        <span className="display block text-2xl leading-tight">{f.name}</span>
-                        <span className="mt-1 block text-[14px] leading-snug text-ink/75">{f.how}</span>
-                      </span>
-                    </>
-                  );
-                  return (
-                    <li key={f.name}>
-                      {f.slug ? (
-                        <Link href={`/characters/${f.slug}`} className="glass flex h-full items-center gap-4 rounded-2xl p-4 transition hover:border-doom/40">{inner}</Link>
-                      ) : (
-                        <div className="glass flex h-full items-center gap-4 rounded-2xl p-4">{inner}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="mt-4"><Wiki /></div>
-            </section>
-
-            <section className="grid gap-5 lg:grid-cols-[1.3fr_1fr]" aria-label="Worlds and captives">
-              <div className="glass-strong rounded-3xl p-7 md:p-8">
-                <h2 className="display text-4xl">The worlds that are lost</h2>
-                <ol className="relative mt-6 flex flex-col gap-5 border-l border-alarm/30 pl-6">
-                  {worldsLost.map((x) => (
-                    <li key={x.name} className="relative">
-                      <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-alarm shadow-[0_0_12px_#e5484d]" aria-hidden="true" />
-                      <p className="display text-2xl">{x.name}</p>
-                      <p className="mt-1 text-[15px] leading-relaxed text-ink/80">{x.how}</p>
+          <div className="flex flex-col gap-24">
+            {/* The verdict */}
+            <section aria-labelledby="end-h" className="scroll-mt-28">
+              <div className="relative overflow-hidden rounded-[2rem] border border-alarm/25 bg-[radial-gradient(80%_120%_at_85%_0%,rgb(229_72_77/.18),transparent_60%),#0a120e] p-7 md:p-12">
+                <p className="mono text-[12px] tracking-[0.25em] text-alarm">SPOILERS · THE ENDING</p>
+                <h2 id="end-h" className="display mt-2 text-6xl md:text-[8rem] md:leading-[0.85]">Doom wins.</h2>
+                <div className="mt-6 grid max-w-[560px] grid-cols-3 gap-3">
+                  <div className="rounded-2xl border border-white/10 bg-black/30 p-4"><div className="display text-4xl text-alarm">{dead}</div><div className="text-[12px] text-muted">dead</div></div>
+                  <div className="rounded-2xl border border-white/10 bg-black/30 p-4"><div className="display text-4xl text-[#e9b44c]">{captured}</div><div className="text-[12px] text-muted">captured</div></div>
+                  <div className="rounded-2xl border border-white/10 bg-black/30 p-4"><div className="display text-4xl text-doom-bright">1</div><div className="text-[12px] text-muted">new world</div></div>
+                </div>
+                <ol className="mt-8 grid gap-4 md:grid-cols-2">
+                  {outcome.map((x, i) => (
+                    <li key={i} className="flex gap-4 rounded-2xl border border-white/[.07] bg-black/25 p-5">
+                      <span className="display w-10 shrink-0 text-3xl leading-none text-alarm">{String(i + 1).padStart(2, "0")}</span>
+                      <p className="serif text-[17px] leading-relaxed text-ink/90">{x}</p>
                     </li>
                   ))}
                 </ol>
-                <Link href="/multiverse" className="mt-6 inline-block text-[13px] text-doom-bright hover:underline">See the multiverse map →</Link>
-              </div>
-              <div className="glass rounded-3xl p-7 md:p-8">
-                <h2 className="display text-4xl">Doom’s collection</h2>
-                <p className="mt-2 text-[14px] text-muted">Heroes Doom holds in magical stasis, to be given new lives in his new world.</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {collection.map((x) => (
-                    <li key={x} className="rounded-full border border-doom/30 bg-doom/10 px-3 py-1.5 text-[14px] text-ink/90">{x}</li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-[14px] text-ink/75">Doom also captures the team that storms his fortress in Latveria, and Steve Rogers.</p>
-                <div className="mt-4"><Wiki /></div>
-                <Link href="/doom" className="mt-4 inline-block text-[13px] text-doom-bright hover:underline">Doom’s Trail, case file 09 →</Link>
+                <div className="mt-2"><Wiki /></div>
               </div>
             </section>
 
-            <section className="glass-strong rounded-3xl p-7 md:p-10" aria-labelledby="credits-h">
-              <h2 id="credits-h" className="display text-5xl">The credits scenes</h2>
-              <ol className="mt-6 grid gap-4 md:grid-cols-3">
-                <li className="rounded-2xl border border-white/[.07] bg-black/25 p-5">
-                  <p className="mono text-[11px] tracking-[0.15em] text-doom-bright">BEFORE THE CREDITS · EVERY SCREENING</p>
-                  <p className="serif mt-3 text-[16px] leading-relaxed text-ink/90">A small Stark Solutions pod crash-lands on Doom’s new world. Inside is a variant of Tony Stark, played by Robert Downey Jr., who survived an incursion.</p>
+            <section aria-labelledby="collapse-h" className="scroll-mt-28">
+              <SectionHead id="collapse-h" kicker="PLAY IT BACK" title="The collapse" lead="Every world the film destroys, in order. Press play, or step through it." />
+              <Collapse />
+              <div className="mt-2"><Wiki /></div>
+            </section>
+
+            <section aria-labelledby="roll-h" className="scroll-mt-28">
+              <SectionHead id="roll-h" kicker="WHERE EVERYONE ENDS UP" title="Roll call" lead="Tap a card to flip it. Filter by fate. Cards marked “debated” have theories arguing with them." />
+              <RollCall fates={fates} />
+            </section>
+
+            <section aria-labelledby="theories-h" className="scroll-mt-28">
+              <div className="relative overflow-hidden rounded-[2rem] border border-[#e9b44c]/25 bg-[radial-gradient(70%_90%_at_10%_0%,rgb(233_180_76/.14),transparent_60%),#0b100c] p-6 md:p-10">
+                <SectionHead
+                  id="theories-h"
+                  tone="gold"
+                  kicker="THE THEORY BOARD"
+                  title="What does it all mean?"
+                  lead={`${theories.length} theories from fans and the entertainment press, with the clues behind them and who put them forward. None of it is confirmed. Buy it or doubt it, and see what kind of theorist you are.`}
+                />
+                <Theories />
+              </div>
+            </section>
+
+            <section aria-labelledby="scenes-h" className="scroll-mt-28">
+              <SectionHead id="scenes-h" kicker="DON’T LEAVE YET" title="The credits scenes" />
+              <ol className="grid gap-4 md:grid-cols-3">
+                <li className="glass-strong flex flex-col rounded-3xl p-6">
+                  <p className="mono text-[11px] tracking-[0.15em] text-doom-bright">01 · BEFORE THE CREDITS · EVERYONE</p>
+                  <p className="display mt-3 text-3xl">A Stark falls from the sky</p>
+                  <p className="serif mt-2 text-[16px] leading-relaxed text-ink/90">A small Stark Solutions pod crash-lands on Doom’s new world. Inside is a variant of Tony Stark, played by Robert Downey Jr., who survived an incursion.</p>
+                  <a href="#theories-stark" className="mt-auto pt-4 text-[13px] text-[#e9b44c] hover:underline">Who is he? 4 theories →</a>
                 </li>
-                <li className="rounded-2xl border border-white/[.07] bg-black/25 p-5">
-                  <p className="mono text-[11px] tracking-[0.15em] text-doom-bright">DURING THE CREDITS</p>
-                  <p className="serif mt-3 text-[16px] leading-relaxed text-ink/90">A dedication to Patrick Stewart, Marvel’s Professor X, who died in October 2026.</p>
+                <li className="glass-strong flex flex-col rounded-3xl p-6">
+                  <p className="mono text-[11px] tracking-[0.15em] text-doom-bright">02 · DURING THE CREDITS</p>
+                  <p className="display mt-3 text-3xl">For our Professor</p>
+                  <p className="serif mt-2 text-[16px] leading-relaxed text-ink/90">A dedication to Patrick Stewart, Marvel’s Professor X, who died in October 2026. Doomsday is his final film.</p>
                 </li>
-                <li className="rounded-2xl border border-alarm/25 bg-alarm/[.06] p-5">
-                  <p className="mono text-[11px] tracking-[0.15em] text-alarm">AFTER THE CREDITS · INFINITY VISION ONLY</p>
-                  <p className="serif mt-3 text-[16px] leading-relaxed text-ink/90">{post?.shown.replace(/^Infinity Vision screenings only\. /, "")}</p>
+                <li className="flex flex-col rounded-3xl border border-alarm/30 bg-alarm/[.07] p-6">
+                  <p className="mono text-[11px] tracking-[0.15em] text-alarm">03 · AFTER THE CREDITS · INFINITY VISION ONLY</p>
+                  <p className="display mt-3 text-3xl">Red Hulks, riding dinosaurs</p>
+                  <p className="serif mt-2 text-[16px] leading-relaxed text-ink/90">{post?.shown.replace(/^Infinity Vision screenings only\. /, "")}</p>
+                  <a href="#theories-credits" className="mt-auto pt-4 text-[13px] text-[#e9b44c] hover:underline">What’s it setting up? 5 theories →</a>
                 </li>
               </ol>
-              <div className="mt-5 flex flex-col gap-2">
+              <div className="mt-4 flex flex-col gap-2">
                 <Recaps />
                 <SourceLine kind="official" refText={`Infinity Vision only: ${disneyOnCredits.ref}`} url={disneyOnCredits.url} />
               </div>
+
+              <h3 className="display mt-14 text-4xl">Details people spotted</h3>
+              <p className="mt-2 text-[14px] text-muted">Small moments reported in recaps. We haven’t seen the film ourselves, so each one says who reported it.</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {spotted.map((x) => (
+                  <li key={x.text} className="flex flex-col rounded-2xl border border-white/[.08] bg-[#0c1511] p-5">
+                    <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#e9b44c]" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="12" cy="12" r="3" fill="currentColor" /></svg>
+                    <p className="mt-2 text-[15px] leading-snug text-ink/90">{x.text}</p>
+                    <p className="mt-auto pt-3 text-[11px] text-muted">
+                      Reported by{" "}
+                      {x.by.map((b, k) => (
+                        <span key={b.url}>
+                          <a href={b.url} target="_blank" rel="noreferrer" className="underline decoration-muted/40 underline-offset-2 hover:text-ink">{b.outlet}</a>
+                          {k < x.by.length - 1 ? ", " : ""}
+                        </span>
+                      ))}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             {wiki?.plot && (
-              <section className="glass-strong rounded-3xl p-7 md:p-10" aria-labelledby="plot-h">
+              <section className="glass-strong scroll-mt-28 rounded-3xl p-7 md:p-10" aria-labelledby="plot-h">
                 <h2 id="plot-h" className="display text-5xl">The full plot</h2>
                 <p className="mt-2 text-[14px] text-muted">Start to finish. Wikipedia’s summary is still being edited this week; we’ll keep it up to date.</p>
                 <div className="mt-6">
@@ -223,9 +243,9 @@ export default function DoomsdayPage() {
                 <span className="mono text-[11px] text-muted">LIBRARY</span>
                 <span className="display mt-1 block text-2xl group-hover:text-doom-bright">The film’s page, cast and credits →</span>
               </Link>
-              <Link href="/characters" className="glass group rounded-2xl p-5">
-                <span className="mono text-[11px] text-muted">CHARACTERS</span>
-                <span className="display mt-1 block text-2xl group-hover:text-doom-bright">What happens to each of them →</span>
+              <Link href="/doom" className="glass group rounded-2xl p-5">
+                <span className="mono text-[11px] text-muted">DOOM’S TRAIL</span>
+                <span className="display mt-1 block text-2xl group-hover:text-doom-bright">Every Doom sighting, up to the throne →</span>
               </Link>
               <Link href="/new-here" className="glass group rounded-2xl p-5">
                 <span className="mono text-[11px] text-muted">CATCHING UP?</span>

@@ -9,7 +9,7 @@ export function Footer() {
           <span className="display text-3xl">Doomsday Dossier</span>
           <p className="max-w-[46ch] text-[14px] leading-relaxed text-muted">
             An unofficial, non-commercial fan guide. Not affiliated with or endorsed by Marvel Studios or The Walt Disney Company.
-            Every fact here comes from what&apos;s on screen, official Marvel/Disney text, or a named, linked quote. No fan theories.
+            Every fact here comes from what&apos;s on screen, official Marvel/Disney text, or a named, linked quote. Fan theories appear only on the spoiler file, always labelled.
             Some images are fan art.
           </p>
         </div>
